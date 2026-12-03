@@ -1,6 +1,6 @@
 # Review 1 – Plan – Linux Help Assistant
 
-**Team:** Jakai Fenner (Member 1) and Sathvik Alla (Member 2)  
+**Team:** Jakai Fenner  and Sathvik Alla 
 **Status:** Draft for team review, December 3, 2026  
 **Shared project repository:** [is373-linux-help-assistant](https://github.com/Sathvik-Alla/is373-linux-help-assistant)  
 **Demo:** Planned for Build. The walkthrough below is the Plan-stage sketch.
