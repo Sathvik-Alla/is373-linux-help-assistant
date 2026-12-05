@@ -1,7 +1,7 @@
 # Review 1 – Plan – Linux Help Assistant
 
-**Team:** Jakai Fenner  and Sathvik Alla 
-**Status:** Draft for team review, December 3, 2026  
+**Team:** Jakai Fenner and Sathvik Alla  
+**Status:** Revised after peer review, December 5, 2026  
 **Shared project repository:** [is373-linux-help-assistant](https://github.com/Sathvik-Alla/is373-linux-help-assistant)  
 **Demo:** Planned for Build. The walkthrough below is the Plan-stage sketch.
 
@@ -9,14 +9,14 @@
 
 A student using Ubuntu in an introductory Linux lab needs to tell whether a mounted file system is running out of space. The student asks in everyday language, receives a read-only command and a short explanation, and opens the original documentation to verify it. This is an educational content project.
 
-Start with disk-space lookup using `df` and a comparison with `du`. Jakai's proposal identified about 20 commands as a broader goal. The smaller first release is a proposed scope decision for both teammates to confirm. The app displays commands for the reader to consider, disables command execution, and requires no accounts or file uploads.
+Start with disk-space lookup using `df` and a comparison with `du`. Jakai's proposal identified about 20 commands as a broader goal. Jakai’s December 4 revised proposal keeps the first release focused on disk-space lookup. The app displays commands for the reader to consider, disables command execution, and requires no accounts or file uploads.
 
 ## Sources and permission
 
 | ID | Original source | Version and evidence | Planned use |
 | --- | --- | --- | --- |
 | GNU-DF | [GNU Coreutils manual, df](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html) | The indexed GNU page identifies Coreutils 9.11. Checked December 3, 2026. It documents filesystem space and the human-readable option. | Index a short team-authored explanation after both teammates approve its use. Keep the GNU link and version with the note. |
-| GNU-DU | [GNU Coreutils manual, du](https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html) | Candidate for the folder-usage comparison. Record the version, access date, and checked claim before use. | Write a separate team-authored note after source verification and teammate approval. |
+| GNU-DU | [GNU Coreutils manual, du](https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html) | Jakai’s December 4 proposal identifies the linked HTML as Coreutils 9.12. On December 5, Codex checked the behavior of `-s` and `-h` against the [GNU manual PDF](https://gnu.org/software/coreutils/manual/coreutils.pdf#page=163). | Write a separate team-authored note after source verification and teammate approval. |
 
 The first corpus will use the team's own explanations and link directly to the GNU manual. Copying GNU manual passages into the corpus would require checking and documenting the applicable terms first. Linux manual pages and Ubuntu documentation from Jakai's proposal remain candidates for later expansion.
 
@@ -32,9 +32,16 @@ Prototype with vector search in ChromaDB and a Python/FastAPI question page. Doc
 ## Source walkthrough and shared work
 
 1. Jakai drafts note `GNU-DF:v1` from the GNU source and records its URL, version, and checked claim. Sathvik compares the note with the manual before approving it in the shared repository.
-2. The index stores the approved note, its source metadata, and its embedding. The proposed test question is “How much space is left on my Linux drive?”
-3. The app retrieves the note and should display `df -h` with an explanation that it reports space on mounted filesystems in readable units. The reader checks the **Avail** column for the relevant mount and can open the GNU source.
+2. The index stores the approved note, its source metadata, and its embedding. The proposed test question is “How much space is left on the drive that contains my Downloads folder?”
+3. The app retrieves the note and should display `df -h ~/Downloads`. The path selects the filesystem containing Downloads. Read **Avail** for available space.
 4. The reviewer opens the citation and checks the command, flag, and explanation. If the retrieved material lacks evidence, the app should say the guide cannot answer the question.
+
+| Beginner question | Suggested command | What to read |
+| --- | --- | --- |
+| How much space is left on the drive that contains my Downloads folder? | `df -h ~/Downloads` | Read **Avail** for the filesystem containing Downloads. |
+| How much space does my Downloads folder use? | `du -sh ~/Downloads` | Read the single estimated disk-usage total for the folder. |
+
+Both examples assume `~/Downloads` exists. If the folder has another name or location, use its actual path.
 
 The team maintains a shared source manifest, approved notes, and a test sheet in the project repository. One teammate authors or implements each item and the other verifies it before it becomes part of the guide.
 
@@ -44,8 +51,8 @@ Jakai Fenner owns question handling and command explanations. Sathvik Alla owns 
 
 | User story | Success check | Owner | Reviewer |
 | --- | --- | --- | --- |
-| As a beginner, I want to ask how much space is left in plain English. | The walkthrough question returns `df -h` and identifies the **Avail** column. | Jakai Fenner | Sathvik Alla |
-| As a beginner, I want to understand why a command fits. | The answer distinguishes mounted-filesystem space from a folder's usage and opens the supporting source. | Jakai Fenner | Sathvik Alla |
+| As a beginner, I want to ask how much space is left in plain English. | The walkthrough question returns `df -h ~/Downloads` and identifies the **Avail** column. | Jakai Fenner | Sathvik Alla |
+| As a beginner, I want to understand why a command fits. | The folder-usage question returns `du -sh ~/Downloads`, explains what the total measures, and links to GNU-DU. | Jakai Fenner | Sathvik Alla |
 | As a beginner, I want to know when the guide has insufficient evidence. | A question about resetting an Ubuntu password returns a scope message without command advice. | Sathvik Alla | Jakai Fenner |
 | As a beginner using a phone or keyboard, I want to read and verify the answer. | I can submit the question and open the citation by keyboard, and the answer fits a phone viewport without sideways scrolling. | Sathvik Alla | Jakai Fenner |
 
@@ -53,6 +60,8 @@ Jakai Fenner owns question handling and command explanations. Sathvik Alla owns 
 
 - December 3, 2026. Codex compared the `df -h` example with the indexed [GNU Coreutils documentation](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html), which supports the filesystem-space claim and the human-readable flag. This was a documentation check.
 - December 3, 2026. Codex reviewed [Jakai's spec](https://github.com/jakai211/IS373-App-Studio-studio2/blob/main/SPEC.md), [learning record](https://github.com/jakai211/IS373-App-Studio-studio2/blob/main/LEARNING.md), and listed issues. The evidence there concerns App Studio. Sathvik's [individual Plan](https://github.com/Sathvik-Alla/is373-career-research/blob/main/PROJECT_RECORD.md) provides background and links to the separate RAG experiment.
+
+- December 5, 2026. Codex checked both example commands against the GNU documentation. The `df` path selects the containing filesystem, and `du -sh` reports a single disk-usage estimate in readable units. These were documentation checks.
 
 ## Planned checks for Build
 
@@ -65,16 +74,16 @@ Jakai Fenner owns question handling and command explanations. Sathvik Alla owns 
 
 ## Peer review
 
-**Status:** Human review, issue link, and team decision pending.
+**Reviewer and date:** Jakai Fenner, December 4, 2026. [Peer walkthrough feedback, issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
 
-**Question to send to a classmate:** “Follow the disk-space walkthrough. If a beginner asks ‘What is taking up space in my Downloads folder?’, would the proposed guide make it clear whether to use `df` or `du`? Which assumption or wording should we change, and why?”
+**Assumption questioned:** A beginner may have trouble deciding which filesystem row to read when `df -h` lists several mounts.
 
-Record the actual peer's feedback and date in the shared issue, link it here, and add the team's decision and any revision to this Plan.
+**Revision applied December 5:** The walkthrough uses Jakai’s path-specific `df -h ~/Downloads` example and places it beside `du -sh ~/Downloads`. The second prompt asks how much space Downloads uses, matching the total that `du -sh` reports. The examples and success checks now reflect this distinction. Jakai proposed the wording in his review. The issue remains open for teammate confirmation of the exact revision.
 
 ## Progress
 
-- **Changed.** Turned Jakai's Linux assistant proposal into a draft centered on finding available space and verifying the source. Added a shared review workflow and proposed owners.
-- **Checked.** Compared the sample command with GNU documentation and reviewed the GitHub records for prior group evidence.
-- **Next.** Confirm scope and ownership with Jakai, verify the second source, publish this Plan in the agreed shared record, and capture the human peer review and decision in an issue. Implement and host the tested workflow at Build.
+- **Changed.** Applied Jakai’s peer feedback in the shared walkthrough and its success checks.
+- **Checked.** Compared both example commands with GNU documentation and linked Jakai’s actual review.
+- **Next.** Confirm the exact revision in issue #1. Implement, test, and host the workflow during Build.
 
-Jakai supplied the proposal and Sathvik supplied it, the assignment criteria, and the individual research links for this review. Codex helped draft the revision and checked the linked records. Teammate review of the draft is pending.
+Jakai supplied the proposal and Sathvik supplied it, the assignment criteria, and the individual research links for this review. Codex helped draft the revision and checked the linked records. Jakai reviewed the walkthrough and raised the assumption recorded above.
