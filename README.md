@@ -6,7 +6,16 @@ Linux Help Assistant is an IS373 group project for students learning Ubuntu in a
 
 ## First use case
 
-A student asks, “How much space is left on my Linux drive?” The planned answer suggests `df -h`, explains that the **Avail** column shows the space available on each listed filesystem, and links to the GNU manual. The guide will also explain when `du` is useful for checking how much space files and directories use. [GNU documentation for df](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html) · [GNU documentation for du](https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html)
+| Beginner question | Suggested command | What to read |
+| --- | --- | --- |
+| How much space is left on the drive that contains my Downloads folder? | `df -h ~/Downloads` | The **Avail** column shows available space on the filesystem containing Downloads. |
+| How much space does my Downloads folder use? | `du -sh ~/Downloads` | The single total estimates the folder's disk usage. |
+
+Both examples assume `~/Downloads` exists. If your folder has another name or location, use its actual path. [GNU documentation for df](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html) · [GNU documentation for du](https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html)
+
+## Peer review
+
+On December 4, Jakai Fenner asked how a beginner would know which row to read when `df -h` lists several filesystems. The revised Plan uses the Downloads path to select the relevant filesystem and puts both examples side by side. [Jakai’s feedback in issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1) · [Revision in the shared Plan](PLAN.md#peer-review)
 
 ## How it will work
 
@@ -18,7 +27,7 @@ The proposed stack is Python, FastAPI, and ChromaDB. The tool displays commands 
 
 ## Planned checks
 
-The team will test ten questions and aim for at least nine correct outcomes, including citation accuracy and an appropriate response to an out-of-scope question. The Plan also describes keyboard navigation, phone layout, and privacy checks. A classmate's feedback and the team's decision are pending.
+The team will test ten questions and aim for at least nine correct outcomes, including citation accuracy and an appropriate response to an out-of-scope question. The Plan also describes keyboard navigation, phone layout, and privacy checks.
 
 ## Contributors
 
