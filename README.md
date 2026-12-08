@@ -42,7 +42,7 @@ The first Build covers two Ubuntu disk-space questions. The browser matches ques
 
 ### Demo and permitted sources
 
-The demo entry point is [index.html](index.html). Serve this directory with a static HTTP server for a preview. The public team deployment is pending.
+Open the [hosted Linux Help Assistant](https://sathvik-alla.github.io/is373-linux-help-assistant/). GitHub Pages publishes the Review 2 branch. [Draft PR #3](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/3) · [Pages deployment](https://github.com/Sathvik-Alla/is373-linux-help-assistant/actions/runs/48167248316)
 
 1. Select **Try available space**. The question matches the available-space rule and retrieves GNU-DF:v1. The answer shows `df -h ~/Downloads` and tells the reader to inspect **Avail** for the filesystem containing that path.
 2. Open the GNU citation and verify that a path selects its containing filesystem and that `-h` formats sizes in readable units. [GNU Coreutils manual for df](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html)
@@ -63,8 +63,12 @@ The browser uses phrase matching because it distinguished the two intents in thi
 
 Jakai's individual assistant also compared lexical retrieval approaches and kept query traces. Sathvik's individual RAG Build documented a case where the same retrieved passage produced an unsupported model answer under one wording and a correct answer under another. Those results informed the decision to display fixed explanations for two notes. [Jakai's RAG Build](https://github.com/jakai211/is373-devops-knowledge-assistant/tree/review2/build) · [Sathvik's RAG Build](https://github.com/Sathvik-Alla/is373-rag-research/tree/codex/review-2-build)
 
+### Hosted walkthrough result
+
+On December 8, 2026, Codex entered “How much space is left on the drive that contains my Downloads folder?” on the public site and clicked **Find command**. It returned one note, GNU-DF:v1, showed `df -h ~/Downloads`, and identified **Avail** for the filesystem containing Downloads. Clicking the citation opened the GNU Coreutils 9.12 manual, which confirmed that a path selects the containing filesystem and that `-h` prints human-readable sizes. The folder example returned `du -sh ~/Downloads` and cited GNU-DU:v1. [Hosted demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [GNU df manual](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html)
+
 ### Contributions and integration
 
-- Jakai Fenner drafted the Linux assistant proposal and tested the Plan walkthrough. He identified the ambiguity in a multi-filesystem listing and proposed using the Downloads path and comparing it with folder usage. The app uses those examples. [Jakai's review, issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
-- Sathvik Alla supplied the assignment and the individual research that informed the retrieval comparison. The shared Plan assigns source verification and accessibility to Sathvik and question handling and command explanations to Jakai. [Shared Plan](PLAN.md#user-stories-and-checks)
-- Codex implemented the first Build prototype and ran the automated comparison. Teammate checks of this Build, public deployment, and the hosted walkthrough remain pending.
+- Jakai Fenner drafted the Linux assistant proposal and tested the Plan walkthrough. He identified the ambiguity in a multi-filesystem listing and proposed using the Downloads path and comparing it with folder usage. The hosted app uses those examples. Jakai also opened a separate Build draft with local MiniLM retrieval, a keyword comparison, persistent imports, cited notes, and optional generation. [Jakai Build PR #2](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/2) [Jakai's review, issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
+- Sathvik Alla supplied the assignment and the individual research that informed the retrieval comparison and directed publication and hosted verification of the group Build. The shared Plan assigns source verification and accessibility to Sathvik and question handling and command explanations to Jakai. [Shared Plan](PLAN.md#user-stories-and-checks)
+- Codex implemented the static prototype, ran the automated comparison, configured GitHub Pages, and checked the hosted walkthrough. A joint hosted walkthrough with both teammates and their observations remains pending.
