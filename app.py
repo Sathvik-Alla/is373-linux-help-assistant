@@ -3,6 +3,9 @@ import hashlib
 import json
 import os
 import re
+from collections import deque
+from math import ceil
+from time import monotonic
 from pathlib import Path
 
 import chromadb
@@ -103,6 +106,9 @@ async def generate(question, evidence, key, model):
 
 def create_app(guide):
     app = FastAPI(docs_url=None, redoc_url=None)
+    requests = deque()
+    request_limit = 30
+    window_seconds = 60
 
     class Question(BaseModel):
         question: str = Field(min_length=3, max_length=1000)
@@ -128,6 +134,14 @@ def create_app(guide):
     async def ask(request: Question):
         if not request.question.strip():
             raise HTTPException(422, 'Question is empty')
+        now = monotonic()
+        while requests and now - requests[0] >= window_seconds:
+            requests.popleft()
+        if len(requests) >= request_limit:
+            retry_after = ceil(window_seconds - (now - requests[0]))
+            raise HTTPException(429, "Question limit reached. Try again shortly.",
+                                headers={"Retry-After": str(retry_after)})
+        requests.append(now)
         result = guide.answer(request.question)
         return await generate(request.question, result, os.getenv('GROQ_API_KEY'), os.getenv('GROQ_MODEL'))
 
