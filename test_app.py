@@ -29,6 +29,24 @@ def test_missing_evidence(guide):
         assert result['sources'] == []
 
 
+@pytest.mark.parametrize('question', [
+    'How do I free space by compressing my Downloads folder?',
+    'How can I free disk space?',
+    'Can I reclaim disk space on my drive?',
+    'Free up space in my Downloads folder',
+])
+def test_reclaiming_space_is_outside_scope(guide, question):
+    result = guide.answer(question)
+    assert result['mode'] == 'insufficient-evidence'
+    assert result['sources'] == []
+
+
+def test_measuring_free_space_stays_supported(guide):
+    result = guide.answer('How much free space is on the drive containing Downloads?')
+    assert result['mode'] == 'retrieved-guide'
+    assert [source['id'] for source in result['sources']] == ['GNU-DF:v1']
+
+
 def test_approval_gate(tmp_path, monkeypatch):
     notes = app.load_notes()
     assert all(note['approved'] for note in notes)

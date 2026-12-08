@@ -18,6 +18,14 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).parent
 if os.getenv('EMBEDDING_CACHE_DIR'):
     ONNXMiniLM_L6_V2.DOWNLOAD_PATH = Path(os.environ['EMBEDDING_CACHE_DIR'])
+RECLAIM_REQUEST = re.compile(
+    r"\b(?:reclaim|clean up|clear out|free up|make room|compress(?:ing|ion)?|"
+    r"archive|truncate|uninstall)\b|"
+    r"\b(?:how (?:do|can|should) (?:i|we)|how to|can (?:i|we)|ways to)\s+"
+    r"free\s+(?:up\s+)?(?:(?:more|some|enough|disk|storage)\s+)*space\b|"
+    r"^\s*(?:please\s+)?free\s+(?:disk\s+)?space\b",
+    re.IGNORECASE,
+)
 SCOPE = "This guide only explains filesystem free space (df) and folder disk usage (du). It cannot answer that question from its sources."
 
 
@@ -71,7 +79,7 @@ class Guide:
             explicit = 'GNU-DF:v1'
         elif re.search(r'\bdu\b|\b(uses?|usage|consumed|occupies|taken)\b', question, re.I):
             explicit = 'GNU-DU:v1'
-        if blocked or not topic or (explicit is None and hits[0]['distance'] > 0.65):
+        if blocked or RECLAIM_REQUEST.search(question) or not topic or (explicit is None and hits[0]['distance'] > 0.65):
             return {"mode": "insufficient-evidence", "answer": SCOPE, "sources": [], "hits": hits}
         compare = bool(re.search(r'\b(compare|difference|versus|vs|both)\b', question, re.I))
         ids = [h['id'] for h in hits] if compare else [explicit or hits[0]['id']]
