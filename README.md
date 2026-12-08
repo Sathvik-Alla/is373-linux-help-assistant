@@ -67,8 +67,21 @@ Jakai's individual assistant also compared lexical retrieval approaches and kept
 
 On December 8, 2026, Codex entered “How much space is left on the drive that contains my Downloads folder?” on the public site and clicked **Find command**. It returned one note, GNU-DF:v1, showed `df -h ~/Downloads`, and identified **Avail** for the filesystem containing Downloads. Clicking the citation opened the GNU Coreutils 9.12 manual, which confirmed that a path selects the containing filesystem and that `-h` prints human-readable sizes. The folder example returned `du -sh ~/Downloads` and cited GNU-DU:v1. [Hosted demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [GNU df manual](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html)
 
+### Sathvik's hosted retest
+
+Sathvik submitted these questions on the hosted app and captured screenshots of the results. The outputs below are his browser observations.
+
+| Question | Observed result |
+| --- | --- |
+| How much room is left on my Linux drive? | One note, GNU-DF:v1. The app returned `df -h ~/Downloads` and identified **Avail** for the containing filesystem. |
+| How big is my Downloads directory? | One note, GNU-DU:v1. The app returned `du -sh ~/Downloads` and explained the single folder-usage total. |
+| What is the difference between df and du? | Two notes. The app displayed both commands, their separate explanations, and their respective GNU citations. |
+| What command lines is used to locate files? | The app displayed that it had no matching source and offered no command. |
+
+Jakai's hosted retest is pending. His earlier walkthrough feedback and separate retrieval prototype are linked below.
+
 ### Contributions and integration
 
 - Jakai Fenner drafted the Linux assistant proposal and tested the Plan walkthrough. He identified the ambiguity in a multi-filesystem listing and proposed using the Downloads path and comparing it with folder usage. The hosted app uses those examples. Jakai also opened a separate Build draft with local MiniLM retrieval, a keyword comparison, persistent imports, cited notes, and optional generation. [Jakai Build PR #2](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/2) [Jakai's review, issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
 - Sathvik Alla supplied the assignment and the individual research that informed the retrieval comparison and directed publication and hosted verification of the group Build. The shared Plan assigns source verification and accessibility to Sathvik and question handling and command explanations to Jakai. [Shared Plan](PLAN.md#user-stories-and-checks)
-- Codex implemented the static prototype, ran the automated comparison, configured GitHub Pages, and checked the hosted walkthrough. A joint hosted walkthrough with both teammates and their observations remains pending.
+- Codex implemented the static prototype, ran the automated comparison, configured GitHub Pages, and checked the hosted walkthrough. Sathvik subsequently ran the hosted checks above. Jakai has yet to report a hosted retest.
