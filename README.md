@@ -75,6 +75,10 @@ A hosted review identified a scope error. “How can I free space on my Linux dr
 
 On December 8, 2026, Codex entered “How much space is left on the drive that contains my Downloads folder?” on the public site and clicked **Find command**. It returned one note, GNU-DF:v1, showed `df -h ~/Downloads`, and identified **Avail** for the filesystem containing Downloads. Clicking the citation opened the GNU Coreutils 9.12 manual, which confirmed that a path selects the containing filesystem and that `-h` prints human-readable sizes. The folder example returned `du -sh ~/Downloads` and cited GNU-DU:v1. [Hosted demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [GNU df manual](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html)
 
+### Hosted regression retest
+
+After GitHub Pages deployed commit `52ed1a0`, Codex submitted five questions on the public app. The free-space measurement and available-storage paraphrases returned GNU-DF:v1. The comparison returned both citations. “How can I free space on my Linux drive?” and the Downloads compression request both displayed **no matching source**, with no command or citation. [Pages deployment](https://github.com/Sathvik-Alla/is373-linux-help-assistant/actions/runs/48189297731)
+
 ### Sathvik's hosted retest
 
 Sathvik submitted these questions on the hosted app and captured screenshots of the results. The outputs below are his browser observations.
