@@ -1,0 +1,24 @@
+[
+  {
+    "id": "GNU-DF:v1",
+    "title": "Available space on the containing filesystem",
+    "url": "https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html",
+    "text": "To check remaining free disk space on the filesystem containing your Downloads folder, use df -h ~/Downloads. Read the Avail column for available space. Giving the folder path selects its containing filesystem instead of listing every mount. The -h option uses human-readable units. This reports filesystem capacity, not the size of the folder. Downloads must exist; substitute the actual path if needed. The command only displays information.",
+    "command": "df -h ~/Downloads",
+    "authorship": "AI-drafted original explanation for Jakai's review; no copied manual passage",
+    "review_status": "pending teammate verification",
+    "approved": false,
+    "source_version": "GNU Coreutils 9.12; browser title and df options checked by Codex 2026-12-08; teammate review pending"
+  },
+  {
+    "id": "GNU-DU:v1",
+    "title": "Disk usage of a folder",
+    "url": "https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html",
+    "text": "To estimate how much disk space your Downloads folder uses, use du -sh ~/Downloads. The -s option reports one summary total, and -h uses human-readable units. This measures disk usage of the folder and its contents, not the free space on its filesystem. Downloads must exist; substitute the actual path if needed. This is estimated allocated disk usage, which can differ from apparent file sizes. The command only displays information.",
+    "command": "du -sh ~/Downloads",
+    "authorship": "AI-drafted original explanation for Jakai's review; no copied manual passage",
+    "review_status": "pending teammate verification",
+    "approved": false,
+    "source_version": "GNU Coreutils 9.12; browser title and du -s/-h options checked by Codex 2026-12-08; teammate review pending"
+  }
+]

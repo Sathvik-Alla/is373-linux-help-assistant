@@ -2,7 +2,13 @@
 
 Linux Help Assistant is an IS373 group project for students learning Ubuntu in an introductory Linux lab. The proposed tool answers plain-language questions with a Linux command, a short explanation, and a link to the original documentation.
 
-**Current stage:** Review 1 Plan. See the [shared Plan](PLAN.md) for the proposed scope, task assignments, sources, and checks. A hosted demo is planned for Build.
+**Current stage:** Review 2 draft-note Build preview. See [actual Build evidence and limitations](BUILD.md). Separate hosting was deferred by the owner; no group hosted demo or live generation is claimed. The [shared Plan](PLAN.md) remains the design record; proposed teammate responsibilities below are not evidence of completed work.
+
+## Run the preview
+
+Use Python 3.12, create/activate a virtual environment, then run `pip install -r requirements.txt`, `pytest -q`, and `python evaluate.py`.
+
+Set `PREVIEW_DRAFTS=1` (`$env:PREVIEW_DRAFTS='1'` in PowerShell), then run `uvicorn app:factory --factory --host 127.0.0.1 --port 7860 --no-access-log`. The first retrieval downloads the public MiniLM ONNX model. `EMBEDDING_CACHE_DIR` sets an explicit cache directory; `DATA_DIR` sets persistent storage. Default startup refuses unapproved notes. Optional server-side `GROQ_API_KEY` and `GROQ_MODEL` enable generation; leave unset for retrieved explanations. Never commit credentials.
 
 ## First use case
 
