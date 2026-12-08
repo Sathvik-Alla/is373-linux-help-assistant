@@ -2,7 +2,7 @@
 
 Linux Help Assistant is an IS373 group project for students learning Ubuntu in an introductory Linux lab. The proposed tool answers plain-language questions with a Linux command, a short explanation, and a link to the original documentation.
 
-**Current stage:** Review 1 Plan. See the [shared Plan](PLAN.md) for the proposed scope, task assignments, sources, and checks. A hosted demo is planned for Build.
+**Current stage:** Review 2 Build prototype. See [Build](#build) for the walkthrough and checks, and [Plan](PLAN.md) for the original decisions.
 
 ## First use case
 
@@ -35,3 +35,36 @@ The team will test ten questions and aim for at least nine correct outcomes, inc
 - [Sathvik Alla (@Sathvik-Alla)](https://github.com/Sathvik-Alla) brought retrieval research into the Plan and owns source verification and accessibility.
 
 Each teammate reviews the other's work.
+
+## Build
+
+The first Build covers two Ubuntu disk-space questions. The browser matches question wording to one or both notes and displays the command, the part of the output to read, and the original manual. Questions outside the supported scope can return an empty result. The app runs entirely in the browser and displays commands for the reader to review.
+
+### Demo and permitted sources
+
+The demo entry point is [index.html](index.html). Serve this directory with a static HTTP server for a preview. The public team deployment is pending.
+
+1. Select **Try available space**. The question matches the available-space rule and retrieves GNU-DF:v1. The answer shows `df -h ~/Downloads` and tells the reader to inspect **Avail** for the filesystem containing that path.
+2. Open the GNU citation and verify that a path selects its containing filesystem and that `-h` formats sizes in readable units. [GNU Coreutils manual for df](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html)
+3. Select **Try folder usage**. The question retrieves GNU-DU:v1 and displays `du -sh ~/Downloads` with an explanation of the summarized total. The source documents both flags. [GNU Coreutils manual for du](https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html)
+
+The [two stored notes](retrieval.mjs) adapt our project explanations from the revised Plan and link to the official manuals. Each note stores its own ID, source URL, suggested command, and explanation. The app renders that stored text directly. [Plan source and permission record](PLAN.md#sources-and-permission)
+
+### Alternative and actual check
+
+On December 8, 2026, Codex ran [the ten-case comparison](check.mjs) with `node check.mjs`. [Recorded output](check-results.txt)
+
+| Approach | Exact matches | Observed behavior |
+| --- | --- | --- |
+| Whole-word keyword counts | 6/10 | Returned a tie for two folder questions, missed “free storage,” and returned a note for a file-deletion request. |
+| Phrase matching with scope rules | 10/10 | Selected the expected note IDs for direct questions and paraphrases, returned both for the comparison, and returned no notes for the three out-of-scope cases. |
+
+The browser uses phrase matching because it distinguished the two intents in this corpus and let us display reviewed text directly. This changes the Plan's proposed vector-search prototype. The cases informed the rules, so the result measures these examples only. New phrasing may miss a note or match the wrong one. The browser is a static retrieval prototype with no model inference.
+
+Jakai's individual assistant also compared lexical retrieval approaches and kept query traces. Sathvik's individual RAG Build documented a case where the same retrieved passage produced an unsupported model answer under one wording and a correct answer under another. Those results informed the decision to display fixed explanations for two notes. [Jakai's RAG Build](https://github.com/jakai211/is373-devops-knowledge-assistant/tree/review2/build) · [Sathvik's RAG Build](https://github.com/Sathvik-Alla/is373-rag-research/tree/codex/review-2-build)
+
+### Contributions and integration
+
+- Jakai Fenner drafted the Linux assistant proposal and tested the Plan walkthrough. He identified the ambiguity in a multi-filesystem listing and proposed using the Downloads path and comparing it with folder usage. The app uses those examples. [Jakai's review, issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
+- Sathvik Alla supplied the assignment and the individual research that informed the retrieval comparison. The shared Plan assigns source verification and accessibility to Sathvik and question handling and command explanations to Jakai. [Shared Plan](PLAN.md#user-stories-and-checks)
+- Codex implemented the first Build prototype and ran the automated comparison. Teammate checks of this Build, public deployment, and the hosted walkthrough remain pending.
