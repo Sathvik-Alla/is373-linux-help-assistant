@@ -22,9 +22,12 @@ const folder = /\b(?:folder|directory|downloads)\b/;
 const disk = /\b(?:disk|drive|filesystem|file system|linux|ubuntu|downloads|folder|directory)\b/;
 const unsupported = /\b(?:password|account|delete|remove|resize|partition|install|billing|quota|memory|ram)\b/;
 
+const reclaimAction = /\b(?:reclaim|clean up|clear out|free up|make room|compress(?:ing|ion)?|archive|truncate|uninstall)\b/;
+const freeSpaceRequest = /(?:^|\b(?:how (?:do|can|should) (?:i|we)|how to|can (?:i|we)|ways to)\s+)(?:please\s+)?free\s+(?:(?:more|some|enough|disk|storage)\s+)*space\b/;
+
 export function retrieve(question) {
   const text = question.toLowerCase().replace(/\s+/g, " ").trim();
-  if (unsupported.test(text)) return [];
+  if (unsupported.test(text) || reclaimAction.test(text) || freeSpaceRequest.test(text)) return [];
   const matches = [];
   if (disk.test(text) && available.test(text) || /\bdf\b/.test(text)) matches.push(notes[0]);
   if (folder.test(text) && used.test(text) || /\bdu\b/.test(text)) matches.push(notes[1]);

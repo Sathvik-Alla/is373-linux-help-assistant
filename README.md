@@ -38,6 +38,10 @@ Each teammate reviews the other's work.
 
 ## Build
 
+This is the shared Canvas submission record. The public demo runs on GitHub Pages. Jakai's FastAPI prototype and its local Docker retest provide evidence for the retrieval alternative.
+
+[Public demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [Hosted implementation PR #3](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/3) · [Jakai's vector experiment](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/review2/rag-build/BUILD.md#local-checks) · [FastAPI retest in PR #4](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/codex/rag-hosting/BUILD.md#local-docker-retest-for-pr-4)
+
 The first Build covers two Ubuntu disk-space questions. The browser matches question wording to one or both notes and displays the command, the part of the output to read, and the original manual. Questions outside the supported scope can return an empty result. The app runs entirely in the browser and displays commands for the reader to review.
 
 ### Demo and permitted sources
@@ -62,6 +66,10 @@ On December 8, 2026, Codex ran [the ten-case comparison](check.mjs) with `node c
 The browser uses phrase matching because it distinguished the two intents in this corpus and let us display reviewed text directly. This changes the Plan's proposed vector-search prototype. The cases informed the rules, so the result measures these examples only. New phrasing may miss a note or match the wrong one. The browser is a static retrieval prototype with no model inference.
 
 Jakai's individual assistant also compared lexical retrieval approaches and kept query traces. Sathvik's individual RAG Build documented a case where the same retrieved passage produced an unsupported model answer under one wording and a correct answer under another. Those results informed the decision to display fixed explanations for two notes. [Jakai's RAG Build](https://github.com/jakai211/is373-devops-knowledge-assistant/tree/review2/build) · [Sathvik's RAG Build](https://github.com/Sathvik-Alla/is373-rag-research/tree/codex/review-2-build)
+
+Jakai's group prototype tested raw MiniLM vector retrieval and keyword overlap on seven single-source questions. Both scored 6/7, with different misses. Raw vector retrieval ranked folder usage first for the available-space question. Keyword overlap ranked filesystem space first for the folder-usage question. Intent reranking corrected the ambiguity in his local prototype. We chose the static phrase-matching approach for the two-command hosted demo so the reader can follow a direct path from a question to a cited explanation. The hosted and vector evaluations use separate question sets. [Vector comparison and traces](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/review2/rag-build/BUILD.md#local-checks) · [FastAPI Docker retest](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/codex/rag-hosting/BUILD.md#local-docker-retest-for-pr-4)
+
+A hosted review identified a scope error. “How can I free space on my Linux drive?” returned a measurement command even though the question asked how to reclaim space. The hosted branch now filters reclaiming requests before retrieval, including requests to compress a folder. The four added automated checks verify two reclaiming requests and two measurement requests. [Recorded regression output](check-results.txt)
 
 ### Hosted walkthrough result
 

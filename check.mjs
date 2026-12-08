@@ -31,3 +31,17 @@ for (const [question, expected] of cases) {
   console.log(JSON.stringify({ question, expected, actual: ids(actual), baseline }));
 }
 console.log(`Phrase matching: ${matched}/${cases.length}. Keyword baseline: ${baselineMatched}/${cases.length}.`);
+
+const scopeChecks = [
+  ["How can I free space on my Linux drive?", []],
+  ["How do I free space by compressing my Downloads folder?", []],
+  ["How much free space is on my Linux drive?", ["GNU-DF:v1"]],
+  ["How much storage is available on the filesystem that holds Downloads?", ["GNU-DF:v1"]]
+];
+
+for (const [question, expected] of scopeChecks) {
+  const actual = ids(retrieve(question));
+  assert.deepEqual(actual, expected, question);
+  console.log(JSON.stringify({ question, expected, actual }));
+}
+console.log(`Measurement and reclaiming regression checks: ${scopeChecks.length}/${scopeChecks.length}.`);
