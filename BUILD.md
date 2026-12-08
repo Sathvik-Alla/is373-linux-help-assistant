@@ -26,3 +26,21 @@ Embeddings run locally after model download. No question logging is implemented;
 Workflow runs tests/evaluation, builds the image and uploads evidence; actual CI results are recorded separately after pushing. Docker daemon was unavailable locally, so no local container pass is claimed. Docker runs non-root; Compose binds loopback and uses a separate persistent volume. No group hosted URL exists. Do not deploy to the personal DigitalOcean server.
 
 Remaining: teammate note/Issue #1 verification, real group generation checks, public-service limits, and later separate hosting with persistent storage, HTTPS and browser checks.
+
+
+## Container deployment preparation
+
+On December 8, 2026, Codex checked the two paraphrased source notes against the GNU Coreutils 9.12 manuals at Sathvik's request. The df manual confirms that a path selects its containing filesystem and that the available field reports available blocks. The du manual confirms that -s produces a total and that allocated usage can differ from apparent file size. Both manuals document human-readable sizes. The notes are marked approved for this retrieval walkthrough. No Jakai retest is attributed here.
+
+Compose starts with approved notes, blank generation settings, and a persistent model cache beside the Chroma data. This revision adds a shared question rate limit and a test for HTTP 429 and recovery. Public HTTPS deployment and its hosted checks are pending an authorized container host.
+
+## Local Docker retest for PR #4
+
+After rebuilding the FastAPI container, Codex submitted four questions in the local browser.
+
+| Question | Observed result |
+| --- | --- |
+| How much space is left on the drive that contains my Downloads folder? | `df -h ~/Downloads`, **Avail**, and GNU-DF:v1. |
+| How much space does my Downloads folder use? | `du -sh ~/Downloads`, the summary total, and GNU-DU:v1. |
+| What is the difference between df and du? | Both commands and both citations. |
+| How do I free space by compressing my Downloads folder? | **No matching source.** The answer explained the guide's measurement scope and hid the source section. |

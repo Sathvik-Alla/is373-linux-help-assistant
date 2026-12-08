@@ -2,13 +2,19 @@
 
 Linux Help Assistant is an IS373 group project for students learning Ubuntu in an introductory Linux lab. The proposed tool answers plain-language questions with a Linux command, a short explanation, and a link to the original documentation.
 
-**Current stage:** Review 2 draft-note Build preview. See [actual Build evidence and limitations](BUILD.md). Separate hosting was deferred by the owner; no group hosted demo or live generation is claimed. The [shared Plan](PLAN.md) remains the design record; proposed teammate responsibilities below are not evidence of completed work.
+**Current stage:** Review 2 container deployment candidate. See [Build evidence and limitations](BUILD.md). This branch is awaiting a container host and public HTTPS verification. The [shared Plan](PLAN.md) remains the design record; proposed teammate responsibilities below are not evidence of completed work.
 
 ## Run the preview
 
 Use Python 3.12, create/activate a virtual environment, then run `pip install -r requirements.txt`, `pytest -q`, and `python evaluate.py`.
 
-Set `PREVIEW_DRAFTS=1` (`$env:PREVIEW_DRAFTS='1'` in PowerShell), then run `uvicorn app:factory --factory --host 127.0.0.1 --port 7860 --no-access-log`. The first retrieval downloads the public MiniLM ONNX model. `EMBEDDING_CACHE_DIR` sets an explicit cache directory; `DATA_DIR` sets persistent storage. Default startup refuses unapproved notes. Optional server-side `GROQ_API_KEY` and `GROQ_MODEL` enable generation; leave unset for retrieved explanations. Never commit credentials.
+Run `uvicorn app:factory --factory --host 127.0.0.1 --port 7860 --no-access-log` for local review. The two notes are approved for this retrieval walkthrough after checking the linked GNU manuals. The first startup downloads the MiniLM ONNX model.
+
+## Container deployment
+
+Use `docker compose up -d --build` on the authorized Docker host. The Compose service defaults to retrieval-only mode and binds to loopback on port 7860. Attach the existing HTTPS reverse proxy to that upstream and publish a dedicated hostname. The named volume retains Chroma and the model cache under `/data`. Use one worker for this demo. The app accepts 30 valid questions per minute across that process and responds with HTTP 429 and Retry-After when the budget is exhausted. An existing reverse proxy can additionally enforce its own body-size and connection limits.
+
+Verify that `/api/status` reports two notes and draft mode off, then use the hosted UI to check both Downloads questions and open the GNU citations. Keep Groq credentials unset for this deployment.
 
 ## First use case
 

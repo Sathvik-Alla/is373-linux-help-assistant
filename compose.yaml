@@ -4,7 +4,10 @@ services:
     ports:
       - "127.0.0.1:7860:7860"
     environment:
-      PREVIEW_DRAFTS: "1"
+      PREVIEW_DRAFTS: "0"
+      GROQ_API_KEY: ""
+      GROQ_MODEL: ""
+      EMBEDDING_CACHE_DIR: /data/embedding-cache
     volumes:
       - guide-data:/data
 volumes:

@@ -3,6 +3,9 @@ import hashlib
 import json
 import os
 import re
+from collections import deque
+from math import ceil
+from time import monotonic
 from pathlib import Path
 
 import chromadb
@@ -15,6 +18,14 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).parent
 if os.getenv('EMBEDDING_CACHE_DIR'):
     ONNXMiniLM_L6_V2.DOWNLOAD_PATH = Path(os.environ['EMBEDDING_CACHE_DIR'])
+RECLAIM_REQUEST = re.compile(
+    r"\b(?:reclaim|clean up|clear out|free up|make room|compress(?:ing|ion)?|"
+    r"archive|truncate|uninstall)\b|"
+    r"\b(?:how (?:do|can|should) (?:i|we)|how to|can (?:i|we)|ways to)\s+"
+    r"free\s+(?:up\s+)?(?:(?:more|some|enough|disk|storage)\s+)*space\b|"
+    r"^\s*(?:please\s+)?free\s+(?:disk\s+)?space\b",
+    re.IGNORECASE,
+)
 SCOPE = "This guide only explains filesystem free space (df) and folder disk usage (du). It cannot answer that question from its sources."
 
 
@@ -68,7 +79,7 @@ class Guide:
             explicit = 'GNU-DF:v1'
         elif re.search(r'\bdu\b|\b(uses?|usage|consumed|occupies|taken)\b', question, re.I):
             explicit = 'GNU-DU:v1'
-        if blocked or not topic or (explicit is None and hits[0]['distance'] > 0.65):
+        if blocked or RECLAIM_REQUEST.search(question) or not topic or (explicit is None and hits[0]['distance'] > 0.65):
             return {"mode": "insufficient-evidence", "answer": SCOPE, "sources": [], "hits": hits}
         compare = bool(re.search(r'\b(compare|difference|versus|vs|both)\b', question, re.I))
         ids = [h['id'] for h in hits] if compare else [explicit or hits[0]['id']]
@@ -103,6 +114,9 @@ async def generate(question, evidence, key, model):
 
 def create_app(guide):
     app = FastAPI(docs_url=None, redoc_url=None)
+    requests = deque()
+    request_limit = 30
+    window_seconds = 60
 
     class Question(BaseModel):
         question: str = Field(min_length=3, max_length=1000)
@@ -128,6 +142,14 @@ def create_app(guide):
     async def ask(request: Question):
         if not request.question.strip():
             raise HTTPException(422, 'Question is empty')
+        now = monotonic()
+        while requests and now - requests[0] >= window_seconds:
+            requests.popleft()
+        if len(requests) >= request_limit:
+            retry_after = ceil(window_seconds - (now - requests[0]))
+            raise HTTPException(429, "Question limit reached. Try again shortly.",
+                                headers={"Retry-After": str(retry_after)})
+        requests.append(now)
         result = guide.answer(request.question)
         return await generate(request.question, result, os.getenv('GROQ_API_KEY'), os.getenv('GROQ_MODEL'))
 

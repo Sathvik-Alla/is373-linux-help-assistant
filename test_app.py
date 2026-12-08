@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 import pytest
+import app
 from fastapi.testclient import TestClient
 from app import Guide, create_app, generate
 
@@ -28,7 +29,29 @@ def test_missing_evidence(guide):
         assert result['sources'] == []
 
 
-def test_approval_gate(tmp_path):
+@pytest.mark.parametrize('question', [
+    'How do I free space by compressing my Downloads folder?',
+    'How can I free disk space?',
+    'Can I reclaim disk space on my drive?',
+    'Free up space in my Downloads folder',
+])
+def test_reclaiming_space_is_outside_scope(guide, question):
+    result = guide.answer(question)
+    assert result['mode'] == 'insufficient-evidence'
+    assert result['sources'] == []
+
+
+def test_measuring_free_space_stays_supported(guide):
+    result = guide.answer('How much free space is on the drive containing Downloads?')
+    assert result['mode'] == 'retrieved-guide'
+    assert [source['id'] for source in result['sources']] == ['GNU-DF:v1']
+
+
+def test_approval_gate(tmp_path, monkeypatch):
+    notes = app.load_notes()
+    assert all(note['approved'] for note in notes)
+    notes[0]['approved'] = False
+    monkeypatch.setattr(app, 'load_notes', lambda: notes)
     with pytest.raises(ValueError, match='approval pending'):
         Guide(tmp_path)
 
@@ -60,3 +83,18 @@ def test_no_provider_without_key(guide):
     import asyncio
     result = guide.answer('What does df -h report?')
     assert asyncio.run(generate('question', result, None, None)) == result
+
+
+def test_public_request_limit(guide, monkeypatch):
+    now = [100.0]
+    monkeypatch.setattr(app, 'monotonic', lambda: now[0])
+    with TestClient(create_app(guide)) as client:
+        payload = {'question': 'What does df report?'}
+        for _ in range(30):
+            assert client.post('/api/ask', json=payload).status_code == 200
+        response = client.post('/api/ask', json=payload)
+        assert response.status_code == 429
+        assert response.headers['Retry-After'] == '60'
+        assert client.get('/api/status').status_code == 200
+        now[0] += 60
+        assert client.post('/api/ask', json=payload).status_code == 200
