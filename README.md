@@ -2,7 +2,15 @@
 
 Linux Help Assistant is an IS373 group project for students learning Ubuntu in an introductory Linux lab. The proposed tool answers plain-language questions with a Linux command, a short explanation, and a link to the original documentation.
 
-**Current stage:** Review 2 Build prototype. See [Build](#build) for the walkthrough and checks, and [Plan](PLAN.md) for the original decisions.
+**Current stage:** Review 3 Checked release. See [Checked release](#checked-release) for the exact version, setup, source trace, permissions, checks and limitations. Earlier [Build](#build) evidence and the original [Plan](PLAN.md) remain below.
+
+## Checked release
+
+**December 8, 2026 · Linux Help Assistant · Jakai Fenner and Sathvik Alla.**
+
+[Hosted demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [Pinned application source](https://github.com/Sathvik-Alla/is373-linux-help-assistant/tree/a74515d14625e71d074f41d232446394d1db3e5c) · [Setup, storage, permissions, source trace and check results](CHECKED-RELEASE.md) · [Machine-readable hosted verification](evidence/checked-release.json) · [Original peer feedback, Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
+
+The hosted release is the two-command static guide. Its three runtime files match commit `a74515d14625e71d074f41d232446394d1db3e5c` after normalizing Windows line endings. The separate FastAPI/Chroma prototype is linked as local import/persistence evidence, not as the hosted application. This record preserves the distinction between team contributions, assistant checks and unfinished human presentation/retest work.
 
 ## First use case
 
