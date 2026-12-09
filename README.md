@@ -98,10 +98,10 @@ Sathvik submitted these questions on the hosted app and captured screenshots of 
 | What is the difference between df and du? | Two notes. The app displayed both commands, their separate explanations, and their respective GNU citations. |
 | What command lines is used to locate files? | The app displayed that it had no matching source and offered no command. |
 
-Jakai's hosted retest is pending. His earlier walkthrough feedback and separate retrieval prototype are linked below.
+Jakai subsequently reported his completed hosted retest and citation check; see [Completed teammate review](CHECKED-RELEASE.md#completed-teammate-review--december-8-2026). His earlier walkthrough feedback and separate retrieval prototype are linked below.
 
 ### Contributions and integration
 
 - Jakai Fenner drafted the Linux assistant proposal and tested the Plan walkthrough. He identified the ambiguity in a multi-filesystem listing and proposed using the Downloads path and comparing it with folder usage. The hosted app uses those examples. Jakai also opened a separate Build draft with local MiniLM retrieval, a keyword comparison, persistent imports, cited notes, and optional generation. [Jakai Build PR #2](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/2) [Jakai's review, issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
 - Sathvik Alla supplied the assignment and the individual research that informed the retrieval comparison and directed publication and hosted verification of the group Build. The shared Plan assigns source verification and accessibility to Sathvik and question handling and command explanations to Jakai. [Shared Plan](PLAN.md#user-stories-and-checks)
-- Codex implemented the static prototype, ran the automated comparison, configured GitHub Pages, and checked the hosted walkthrough. Sathvik subsequently ran the hosted checks above. Jakai has yet to report a hosted retest.
+- Codex implemented the static prototype, ran the automated comparison, configured GitHub Pages, and checked the hosted walkthrough. Sathvik subsequently ran the hosted checks above. Jakai subsequently reported a hosted retest, documented in the Checked release record.

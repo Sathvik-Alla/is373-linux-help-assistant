@@ -75,16 +75,29 @@ Reproduce in a separate checkout of that commit, create/activate a Python 3.12 v
 
 Phrase matching was chosen for a small, inspectable two-note hosted guide. It avoids generated claims but can miss new wording or match irrelevant uses of `df`/`du`. The cases informed the rules, so 10/10 is development-set evidence, not general accuracy. [Original vector experiment](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/41a0b27ac828273f975a179bae2511234da89a25/BUILD.md#local-checks): vector and keyword each scored 6/7, with different misses. That seven-case set differs from the static ten-case set; do not rank them as a common benchmark. Graph retrieval was considered in the Plan but not implemented.
 
-Unfinished: public container hosting/live model generation; a unified importable hosted system; independently recorded approval from both teammates; Jakai's own hosted retest; in-class demo confirmation. The hosted guide's scope change from the original vector/generation Plan is explicit. If the instructor requires an import operation in the hosted product, the separate local test does not satisfy that requirement. No such result is claimed here.
+Unfinished: public container hosting/live model generation; a unified importable hosted system; independently recorded approval of the full corpus from both teammates; in-class demo confirmation. The hosted guide's scope change from the original vector/generation Plan is explicit. If the instructor requires an import operation in the hosted product, the separate local test does not satisfy that requirement. No such result is claimed here.
 
 ## Contributions and teammate checks
 
-- **Jakai:** His [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1) questioned which filesystem row a beginner should read and proposed the path-specific DF/DU distinction. The [Plan revision](PLAN.md#peer-review) and hosted output implement that feedback. He commissioned the separate prototype and this checked-release package using Codex. Assistant verification of Sathvik's branches is labeled above; Jakai's independent hosted retest remains unrecorded.
+- **Jakai:** His [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1) questioned which filesystem row a beginner should read and proposed the path-specific DF/DU distinction. The [Plan revision](PLAN.md#peer-review) and hosted output implement that feedback. He commissioned the separate prototype and this checked-release package using Codex. Assistant verification of Sathvik's branches is labeled above; Jakai subsequently reported his own hosted walkthrough and citation check below.
 - **Sathvik:** Directed static publication, supplied retrieval research, and reported the four actual browser observations already preserved under [Sathvik's hosted retest](README.md#sathviks-hosted-retest). Those observations check the integrated command explanations, including the path-specific behavior raised by Jakai. His [PR #4](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/4) contains AI-assisted approval metadata, scope/rate-limit improvements and Docker retest evidence. Do not infer independent implementation solely from authorship metadata.
 - **Codex:** Implemented the previously documented prototypes, ran the current source/hash/invalid-input and 12-test checks, and drafted this release record. These checks supplement, rather than impersonate, human contributions.
+
+## Completed teammate review — December 8, 2026
+
+The following observations were reported by Jakai in conversation, rather than inferred from assistant tests. Codex transcribed them at his request.
+
+| Jakai's hosted check | Reported observation |
+| --- | --- |
+| “How much space is left on the drive that contains my Downloads folder?” | Returned `df -h ~/Downloads` and the expected **Avail** explanation. |
+| “How much space does my Downloads folder use?” | Returned `du -sh ~/Downloads` and the expected folder-usage total explanation. |
+| “How do I delete files to free space on my Linux drive?” | Displayed: “This guide has no matching source. Try asking about available filesystem space or folder disk usage.” |
+| Open the GNU citation from the first answer | Jakai confirmed that the manual explains that the supplied path selects its containing filesystem. |
+
+Jakai reported that Sathvik confirmed the earlier fix works, and that they completed their review. This is Jakai's report of his teammate's confirmation, not a new direct quotation from Sathvik or evidence of a particular call/in-person format. The original change is traceable through [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1), the path-specific Plan revision and the hosted guide. These observations complete the previously pending Jakai walkthrough; they do not claim a full-corpus approval or completed class presentation.
 
 ## In-class walkthrough and submission
 
 Demo sequence: open the hosted app; ask the Downloads free-space question; point to Avail and open GNU citation; compare DU; submit a reclaim request; show the pinned source/check record; explain bundled storage and the separate import test. This is a prepared sequence, not proof of presentation.
 
-Each member submits their own Canvas entry linking directly to **Checked release** in the shared README and one supported personal contribution line. The class demo must finish by December 10 at 2:20 p.m. Eastern; evidence is due December 11 at 11:59 p.m. Eastern. Human presentation and Canvas submission are not recorded as completed by this update.
+Each member submits their own Canvas entry linking directly to **Checked release** in the shared README and one supported personal contribution line. Jakai confirmed the class demo is scheduled for Thursday, December 10; it must finish by 2:20 p.m. Eastern; evidence is due December 11 at 11:59 p.m. Eastern. Human presentation and Canvas submission are not recorded as completed by this update.
