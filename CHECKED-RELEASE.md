@@ -96,7 +96,13 @@ The following observations were reported by Jakai in conversation, rather than i
 
 Jakai reported that Sathvik confirmed the earlier fix works, and that they completed their review. This is Jakai's report of his teammate's confirmation, not a new direct quotation from Sathvik or evidence of a particular call/in-person format. The original change is traceable through [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1), the path-specific Plan revision and the hosted guide. These observations complete the previously pending Jakai walkthrough; they do not claim a full-corpus approval or completed class presentation.
 
+### Sathvik’s hosted retest — recorded December 9, 2026
+
+Sathvik’s earlier browser retest confirmed that the hosted guide applied Jakai’s path-specific suggestion. The available-space question returned `df -h ~/Downloads` and pointed to **Avail** for the filesystem containing Downloads. The folder-usage question returned `du -sh ~/Downloads`, the comparison showed both commands and citations, and the out-of-scope file-search question returned no matching source. [Jakai’s feedback in Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1) · [Sathvik’s recorded browser observations](README.md#sathviks-hosted-retest)
+
 ## In-class walkthrough and submission
+
+**Presentation record.** Scheduled for Thursday, December 10, 2026. Completion is pending confirmation. After the demo, record the actual date, who presented, and what the team demonstrated.
 
 Demo sequence: open the hosted app; ask the Downloads free-space question; point to Avail and open GNU citation; compare DU; submit a reclaim request; show the pinned source/check record; explain bundled storage and the separate import test. This is a prepared sequence, not proof of presentation.
 
