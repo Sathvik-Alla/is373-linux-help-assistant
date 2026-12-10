@@ -38,6 +38,10 @@ const scopeChecks = [
   ["How much free space is on my Linux drive?", ["GNU-DF:v1"]],
   ["How much storage is available on the filesystem that holds Downloads?", ["GNU-DF:v1"]],
   ["Is my disk full?", ["GNU-DF:v1"]],
+  ["is my disk full", ["GNU-DF:v1"]],
+  ["how much free space on my linux drive", ["GNU-DF:v1"]],
+  ["How much disk space do I have?", ["GNU-DF:v1"]],
+  ["How much space do I have on my Linux drive?", ["GNU-DF:v1"]],
   ["How much free space do I have on /home?", ["GNU-DF:v1"]],
   ["How much space does /var/log use?", ["GNU-DU:v1"]],
   ["What’s the weather forecast for DF?", []]
