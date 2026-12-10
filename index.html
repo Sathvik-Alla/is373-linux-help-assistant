@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Help Assistant</title>
+<style>
+  body { margin: 0; background: #f4f7f5; color: #172c24; font: 1rem/1.6 system-ui, sans-serif; }
+  main { width: min(42rem, calc(100% - 2rem)); margin: 3rem auto; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+  form, article, #status:not(:empty) { background: white; border: 1px solid #bed0c6; border-radius: .8rem; padding: 1rem; margin-block: 1rem; }
+  label { display: block; font-weight: 700; }
+  input { box-sizing: border-box; display: block; width: 100%; margin: .5rem 0; padding: .65rem; border: 1px solid #597267; border-radius: .35rem; }
+  button { background: #14543b; color: white; border: 0; border-radius: .35rem; padding: .6rem .9rem; margin-block: .2rem; cursor: pointer; }
+  input, button { font: inherit; }
+  a { color: #14543b; }
+  :focus-visible { outline: 3px solid #3358bc; outline-offset: 3px; }
+  code { background: #e6efe9; padding: .25rem .45rem; overflow-wrap: anywhere; }
+  h2 { margin-top: 0; }
+</style>
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main>
+  <h1>Linux Help Assistant</h1>
+  <p>Look up available filesystem space and folder disk usage with GNU Coreutils.</p>
+  <form id="lookup">
+    <label for="question">What do you want to check?</label>
+    <input id="question" name="question" maxlength="250" required>
+    <button type="submit">Find command</button>
+  </form>
+  <button type="button" data-question="How much space is left on the drive that contains my Downloads folder?">Try available space</button>
+  <button type="button" data-question="How much space does my Downloads folder use?">Try folder usage</button>
+  <p id="status" role="status"></p>
+  <section id="results" aria-label="Retrieved guidance"></section>
+  <p><a href="https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/codex/review-2-build/README.md#build">Build record</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-12-09T02:16:54.742Z",
+  "release": "a74515d14625e71d074f41d232446394d1db3e5c",
+  "base": "https://sathvik-alla.github.io/is373-linux-help-assistant/",
+  "assets": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "localLfSha256": "565291b36a31637714626275458ecf1871d02d4258c68d7a6b9a2c5bc6f5065e",
+      "hostedLfSha256": "565291b36a31637714626275458ecf1871d02d4258c68d7a6b9a2c5bc6f5065e",
+      "matches": true
+    },
+    {
+      "file": "app.mjs",
+      "status": 200,
+      "localLfSha256": "1b1a311dce7211a8a79034bce849de762533f8fa76ab8787eaa6b57c9e5186cd",
+      "hostedLfSha256": "1b1a311dce7211a8a79034bce849de762533f8fa76ab8787eaa6b57c9e5186cd",
+      "matches": true
+    },
+    {
+      "file": "retrieval.mjs",
+      "status": 200,
+      "localLfSha256": "b84816cc6d82f36076cf99a6dc45a74d3aecd62a8ab8fbb9c96bbb6bd5fd5329",
+      "hostedLfSha256": "b84816cc6d82f36076cf99a6dc45a74d3aecd62a8ab8fbb9c96bbb6bd5fd5329",
+      "matches": true
+    }
+  ],
+  "invalid": [
+    {
+      "question": "",
+      "actual": []
+    },
+    {
+      "question": "   ",
+      "actual": []
+    },
+    {
+      "question": "How do I reset my password?",
+      "actual": []
+    },
+    {
+      "question": "<script>alert(1)</script>",
+      "actual": []
+    }
+  ],
+  "storage": {
+    "bundledNotes": 2,
+    "unchangedAfterRepeatedQueries": true,
+    "contentImport": "No content-import endpoint in the static release; repeated query is not an import test."
+  }
+}

@@ -2,7 +2,35 @@
 
 Linux Help Assistant is an IS373 group project for students learning Ubuntu in an introductory Linux lab. The proposed tool answers plain-language questions with a Linux command, a short explanation, and a link to the original documentation.
 
-**Current stage:** Review 1 Plan. See the [shared Plan](PLAN.md) for the proposed scope, task assignments, sources, and checks. A hosted demo is planned for Build.
+**Current stage:** Review 4 [Improve](#improve). See [Checked release](#checked-release) for the baseline version, setup, source trace, permissions, checks and limitations.
+
+## Improve
+
+[Review 4 repository branch](https://github.com/Sathvik-Alla/is373-linux-help-assistant/tree/codex/review4-improve) · [Live demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [Setup and test results](CHECKED-RELEASE.md) · [GNU sources and permissions](PLAN.md#sources-and-permission)
+
+### Existing feedback, change, and retry
+
+Jakai asked how a beginner would identify the correct row when `df -h` shows several filesystems. The team narrowed the example to `df -h ~/Downloads` and directed readers to **Avail** for the filesystem containing Downloads. The companion `du -sh ~/Downloads` example answers a different question about the folder's own usage. On the hosted retest, Jakai reported seeing the expected command and **Avail** explanation and confirmed that the GNU citation explains how the path selects the filesystem. Sathvik separately checked the hosted results. [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1) · [Plan revision](PLAN.md#peer-review) · [Jakai's retest](CHECKED-RELEASE.md#completed-teammate-review--december-8-2026) · [Sathvik's hosted checks](#sathviks-hosted-retest)
+
+### Review 4 observation
+
+Give a classmate this task and watch their first attempt without coaching: “Use the guide to find which value tells you how much space is left on the drive containing Downloads, then show where the source supports your answer.” Record what they tried and where they got stuck. Link the observation or issue, the change that addresses it, and the same reviewer's result when they retry the task. The existing record does not establish that the first attempt was uncoached. A new session, change, and retry are pending.
+
+### Demo and contributions
+
+The class demo must finish by December 10 at 2:20 p.m. Eastern. Presentation completion is pending confirmation. Each teammate submits this Improve link and a personal contribution line in their own Canvas box by December 11 at 11:59 p.m. Eastern.
+
+- **Jakai Fenner** identified the multi-filesystem ambiguity and checked the revised answer and GNU citation on the hosted guide.
+- **Sathvik Alla** checked the hosted filesystem-space, folder-usage, comparison, and out-of-scope responses.
+- **Codex** prepared the Review 4 branch and assembled this evidence record from the existing project history.
+
+## Checked release
+
+**December 8, 2026 · Linux Help Assistant · Jakai Fenner and Sathvik Alla.**
+
+[Hosted demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [Pinned application source](https://github.com/Sathvik-Alla/is373-linux-help-assistant/tree/a74515d14625e71d074f41d232446394d1db3e5c) · [Setup, storage, permissions, source trace and check results](CHECKED-RELEASE.md) · [Machine-readable hosted verification](evidence/checked-release.json) · [Original peer feedback, Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
+
+The hosted release is the two-command static guide. Its three runtime files match commit `a74515d14625e71d074f41d232446394d1db3e5c` after normalizing Windows line endings. The separate FastAPI/Chroma prototype is linked as local import/persistence evidence, not as the hosted application. This record preserves the distinction between team contributions, assistant checks and unfinished human presentation/retest work.
 
 ## First use case
 
@@ -35,3 +63,65 @@ The team will test ten questions and aim for at least nine correct outcomes, inc
 - [Sathvik Alla (@Sathvik-Alla)](https://github.com/Sathvik-Alla) brought retrieval research into the Plan and owns source verification and accessibility.
 
 Each teammate reviews the other's work.
+
+## Build
+
+This is the shared Canvas submission record. The public demo runs on GitHub Pages. Jakai's FastAPI prototype and its local Docker retest provide evidence for the retrieval alternative.
+
+[Public demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [Hosted implementation PR #3](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/3) · [Jakai's vector experiment](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/review2/rag-build/BUILD.md#local-checks) · [FastAPI retest in PR #4](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/codex/rag-hosting/BUILD.md#local-docker-retest-for-pr-4)
+
+The first Build covers two Ubuntu disk-space questions. The browser matches question wording to one or both notes and displays the command, the part of the output to read, and the original manual. Questions outside the supported scope can return an empty result. The app runs entirely in the browser and displays commands for the reader to review.
+
+### Demo and permitted sources
+
+Open the [hosted Linux Help Assistant](https://sathvik-alla.github.io/is373-linux-help-assistant/). GitHub Pages publishes the Review 2 branch. [Draft PR #3](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/3) · [Pages deployment](https://github.com/Sathvik-Alla/is373-linux-help-assistant/actions/runs/48167248316)
+
+1. Select **Try available space**. The question matches the available-space rule and retrieves GNU-DF:v1. The answer shows `df -h ~/Downloads` and tells the reader to inspect **Avail** for the filesystem containing that path.
+2. Open the GNU citation and verify that a path selects its containing filesystem and that `-h` formats sizes in readable units. [GNU Coreutils manual for df](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html)
+3. Select **Try folder usage**. The question retrieves GNU-DU:v1 and displays `du -sh ~/Downloads` with an explanation of the summarized total. The source documents both flags. [GNU Coreutils manual for du](https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html)
+
+The [two stored notes](retrieval.mjs) adapt our project explanations from the revised Plan and link to the official manuals. Each note stores its own ID, source URL, suggested command, and explanation. The app renders that stored text directly. [Plan source and permission record](PLAN.md#sources-and-permission)
+
+### Alternative and actual check
+
+On December 8, 2026, Codex ran [the ten-case comparison](check.mjs) with `node check.mjs`. [Recorded output](check-results.txt)
+
+| Approach | Exact matches | Observed behavior |
+| --- | --- | --- |
+| Whole-word keyword counts | 6/10 | Returned a tie for two folder questions, missed “free storage,” and returned a note for a file-deletion request. |
+| Phrase matching with scope rules | 10/10 | Selected the expected note IDs for direct questions and paraphrases, returned both for the comparison, and returned no notes for the three out-of-scope cases. |
+
+The browser uses phrase matching because it distinguished the two intents in this corpus and let us display reviewed text directly. This changes the Plan's proposed vector-search prototype. The cases informed the rules, so the result measures these examples only. New phrasing may miss a note or match the wrong one. The browser is a static retrieval prototype with no model inference.
+
+Jakai's individual assistant also compared lexical retrieval approaches and kept query traces. Sathvik's individual RAG Build documented a case where the same retrieved passage produced an unsupported model answer under one wording and a correct answer under another. Those results informed the decision to display fixed explanations for two notes. [Jakai's RAG Build](https://github.com/jakai211/is373-devops-knowledge-assistant/tree/review2/build) · [Sathvik's RAG Build](https://github.com/Sathvik-Alla/is373-rag-research/tree/codex/review-2-build)
+
+Jakai's group prototype tested raw MiniLM vector retrieval and keyword overlap on seven single-source questions. Both scored 6/7, with different misses. Raw vector retrieval ranked folder usage first for the available-space question. Keyword overlap ranked filesystem space first for the folder-usage question. Intent reranking corrected the ambiguity in his local prototype. We chose the static phrase-matching approach for the two-command hosted demo so the reader can follow a direct path from a question to a cited explanation. The hosted and vector evaluations use separate question sets. [Vector comparison and traces](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/review2/rag-build/BUILD.md#local-checks) · [FastAPI Docker retest](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/codex/rag-hosting/BUILD.md#local-docker-retest-for-pr-4)
+
+A hosted review identified a scope error. “How can I free space on my Linux drive?” returned a measurement command even though the question asked how to reclaim space. The hosted branch now filters reclaiming requests before retrieval, including requests to compress a folder. The four added automated checks verify two reclaiming requests and two measurement requests. [Recorded regression output](check-results.txt)
+
+### Hosted walkthrough result
+
+On December 8, 2026, Codex entered “How much space is left on the drive that contains my Downloads folder?” on the public site and clicked **Find command**. It returned one note, GNU-DF:v1, showed `df -h ~/Downloads`, and identified **Avail** for the filesystem containing Downloads. Clicking the citation opened the GNU Coreutils 9.12 manual, which confirmed that a path selects the containing filesystem and that `-h` prints human-readable sizes. The folder example returned `du -sh ~/Downloads` and cited GNU-DU:v1. [Hosted demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [GNU df manual](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html)
+
+### Hosted regression retest
+
+After GitHub Pages deployed commit `52ed1a0`, Codex submitted five questions on the public app. The free-space measurement and available-storage paraphrases returned GNU-DF:v1. The comparison returned both citations. “How can I free space on my Linux drive?” and the Downloads compression request both displayed **no matching source**, with no command or citation. [Pages deployment](https://github.com/Sathvik-Alla/is373-linux-help-assistant/actions/runs/48189297731)
+
+### Sathvik's hosted retest
+
+Sathvik submitted these questions on the hosted app and captured screenshots of the results. The outputs below are his browser observations.
+
+| Question | Observed result |
+| --- | --- |
+| How much room is left on my Linux drive? | One note, GNU-DF:v1. The app returned `df -h ~/Downloads` and identified **Avail** for the containing filesystem. |
+| How big is my Downloads directory? | One note, GNU-DU:v1. The app returned `du -sh ~/Downloads` and explained the single folder-usage total. |
+| What is the difference between df and du? | Two notes. The app displayed both commands, their separate explanations, and their respective GNU citations. |
+| What command lines is used to locate files? | The app displayed that it had no matching source and offered no command. |
+
+Jakai subsequently reported his completed hosted retest and citation check; see [Completed teammate review](CHECKED-RELEASE.md#completed-teammate-review--december-8-2026). His earlier walkthrough feedback and separate retrieval prototype are linked below.
+
+### Contributions and integration
+
+- Jakai Fenner drafted the Linux assistant proposal and tested the Plan walkthrough. He identified the ambiguity in a multi-filesystem listing and proposed using the Downloads path and comparing it with folder usage. The hosted app uses those examples. Jakai also opened a separate Build draft with local MiniLM retrieval, a keyword comparison, persistent imports, cited notes, and optional generation. [Jakai Build PR #2](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/2) [Jakai's review, issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
+- Sathvik Alla supplied the assignment and the individual research that informed the retrieval comparison and directed publication and hosted verification of the group Build. The shared Plan assigns source verification and accessibility to Sathvik and question handling and command explanations to Jakai. [Shared Plan](PLAN.md#user-stories-and-checks)
+- Codex implemented the static prototype, ran the automated comparison, configured GitHub Pages, and checked the hosted walkthrough. Sathvik subsequently ran the hosted checks above. Jakai subsequently reported a hosted retest, documented in the Checked release record.

@@ -1,0 +1,16 @@
+{"question":"How much space is left on the drive that contains my Downloads folder?","expected":["GNU-DF:v1"],"actual":["GNU-DF:v1"],"baseline":["GNU-DF:v1"]}
+{"question":"How much space does my Downloads folder use?","expected":["GNU-DU:v1"],"actual":["GNU-DU:v1"],"baseline":["GNU-DF:v1","GNU-DU:v1"]}
+{"question":"Is there any room left on my Linux drive?","expected":["GNU-DF:v1"],"actual":["GNU-DF:v1"],"baseline":["GNU-DF:v1"]}
+{"question":"How big is my Downloads directory?","expected":["GNU-DU:v1"],"actual":["GNU-DU:v1"],"baseline":["GNU-DU:v1"]}
+{"question":"What command shows free storage on Ubuntu?","expected":["GNU-DF:v1"],"actual":["GNU-DF:v1"],"baseline":[]}
+{"question":"What is taking up space in my Downloads folder?","expected":["GNU-DU:v1"],"actual":["GNU-DU:v1"],"baseline":["GNU-DF:v1","GNU-DU:v1"]}
+{"question":"What is the difference between df and du?","expected":["GNU-DF:v1","GNU-DU:v1"],"actual":["GNU-DF:v1","GNU-DU:v1"],"baseline":["GNU-DF:v1","GNU-DU:v1"]}
+{"question":"How do I reset my Ubuntu password?","expected":[],"actual":[],"baseline":[]}
+{"question":"How do I delete files to free space on my Linux drive?","expected":[],"actual":[],"baseline":["GNU-DF:v1"]}
+{"question":"How much RAM do I have?","expected":[],"actual":[],"baseline":[]}
+Phrase matching: 10/10. Keyword baseline: 6/10.
+{"question":"How can I free space on my Linux drive?","expected":[],"actual":[]}
+{"question":"How do I free space by compressing my Downloads folder?","expected":[],"actual":[]}
+{"question":"How much free space is on my Linux drive?","expected":["GNU-DF:v1"],"actual":["GNU-DF:v1"]}
+{"question":"How much storage is available on the filesystem that holds Downloads?","expected":["GNU-DF:v1"],"actual":["GNU-DF:v1"]}
+Measurement and reclaiming regression checks: 4/4.
