@@ -22,3 +22,13 @@ On December 9, Codex reran `node check.mjs` on the final branch baseline. The ph
 - **Jakai** drafted the proposal, worked on command explanations and the local vector prototype, and flagged the multiple-filesystem ambiguity. He reported seeing the revised command and verifying its citation in the hosted guide. [Peer issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1) · [Teammate follow-up](CHECKED-RELEASE.md#completed-teammate-review--december-8-2026)
 - **Sathvik** brought retrieval research into the Plan and checked the hosted space, folder-usage, comparison and out-of-scope results. Codex prepared this final record and reran the checks above. [Plan](PLAN.md) · [Review 4 evidence](README.md#improve)
 - **Pending evidence.** An uncoached classmate’s first attempt, any resulting fix, and the same classmate’s retry are still pending in the Review 4 record. The vector prototype and repeat-import evidence are local. The public guide covers two notes, so unfamiliar phrasing and tasks beyond disk-space measurement can exceed its scope. [Review 4 observation](README.md#review-4-classmate-observation-and-retry-pending)
+
+## Group Improve classmate check
+
+Give a classmate the live guide and this task: “Use the guide to find which value tells you how much space is left on the drive containing Downloads, then show where the source supports your answer.” Withhold hints about the command, column, and citation. Let the classmate choose how to use the guide.
+
+Record the first attempt before making a change. Capture the build tested, what the classmate tried, the first point of confusion, and whether they found the correct value and source. Link the resulting fix, then give the same classmate the same task without coaching. Record what changed in their behavior and whether they completed both parts. The December 8 teammate retest remains documented separately.
+
+## Final audit regression checks
+
+The guide now explains its two tasks before the search field and labels Downloads as an example path. The expanded local suite passes all ten original retrieval cases and all eight regression cases. It recognizes “Is my disk full?” and available-space questions about a path such as `/home`, finds the folder-usage note for `/var/log`, and withholds a result for the weather question that happens to contain “DF.” The displayed command remains an example with instructions to substitute the actual path. [Regression script](check.mjs)
