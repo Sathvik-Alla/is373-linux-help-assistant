@@ -33,9 +33,9 @@ form.addEventListener("submit", event => {
   showResults();
 });
 
-for (const example of document.querySelectorAll("[data-question]")) {
+for (const example of document.querySelectorAll("[data-example]")) {
   example.addEventListener("click", () => {
-    question.value = example.dataset.question;
-    showResults();
+    question.value = example.textContent.trim();
+    question.focus();
   });
 }
