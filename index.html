@@ -17,8 +17,10 @@
   :focus-visible { outline: 3px solid #3358bc; outline-offset: 3px; }
   code { background: #e6efe9; padding: .25rem .45rem; overflow-wrap: anywhere; }
   h2 { margin-top: 0; }
+  .examples ul { padding-inline-start: 1.5rem; }
+  .examples button { background: transparent; color: #14543b; padding: .25rem; text-align: left; text-decoration: underline; }
 </style>
-<script type="module" src="app.mjs?v=2"></script>
+<script type="module" src="app.mjs?v=3"></script>
 </head>
 <body>
 <main>
@@ -26,13 +28,29 @@
   <p>This guide covers two Ubuntu tasks: checking available filesystem space and measuring how much disk space a folder uses. The answers use Downloads as an example. Substitute the actual path for your task.</p>
   <form id="lookup">
     <label for="question">What do you want to check?</label>
-    <input id="question" name="question" maxlength="250" placeholder="For example, is my disk full?" required>
+    <p id="question-help">Type your question or choose an example below, then press Enter.</p>
+    <input id="question" name="question" maxlength="250" aria-describedby="question-help" required>
     <button type="submit">Find command</button>
   </form>
-  <button type="button" data-question="How much space is left on the drive that contains my Downloads folder?">Try available space</button>
-  <button type="button" data-question="How much space does my Downloads folder use?">Try folder usage</button>
   <p id="status" role="status"></p>
   <section id="results" aria-label="Retrieved guidance"></section>
+  <section class="examples" aria-labelledby="example-heading">
+    <h2 id="example-heading">Example questions</h2>
+    <ul>
+      <li><button type="button" data-example>How much space is left on the drive that contains my Downloads folder?</button></li>
+      <li><button type="button" data-example>How much free space is on my Linux drive?</button></li>
+      <li><button type="button" data-example>Is my disk full?</button></li>
+      <li><button type="button" data-example>How much space do I have on my Linux drive?</button></li>
+      <li><button type="button" data-example>How much disk space do I have?</button></li>
+      <li><button type="button" data-example>How much space does my Downloads folder use?</button></li>
+      <li><button type="button" data-example>How big is my Downloads directory?</button></li>
+      <li><button type="button" data-example>What is the difference between df and du?</button></li>
+    </ul>
+    <h3>Example outside the guide’s scope</h3>
+    <ul>
+      <li><button type="button" data-example>How can I free space on my Linux drive?</button></li>
+    </ul>
+  </section>
   <p><a href="https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/main/FINAL-DEMO.md">Project walkthrough and checks</a></p>
 </main>
 </body>
