@@ -2,7 +2,27 @@
 
 Linux Help Assistant is an IS373 group project for students learning Ubuntu in an introductory Linux lab. The proposed tool answers plain-language questions with a Linux command, a short explanation, and a link to the original documentation.
 
-**Current stage:** Review 3 Checked release. See [Checked release](#checked-release) for the exact version, setup, source trace, permissions, checks and limitations. Earlier [Build](#build) evidence and the original [Plan](PLAN.md) remain below.
+**Current stage:** Review 4 [Improve](#improve). See [Checked release](#checked-release) for the baseline version, setup, source trace, permissions, checks and limitations.
+
+## Improve
+
+[Review 4 repository branch](https://github.com/Sathvik-Alla/is373-linux-help-assistant/tree/codex/review4-improve) · [Live demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [Setup and test results](CHECKED-RELEASE.md) · [GNU sources and permissions](PLAN.md#sources-and-permission)
+
+### Existing feedback, change, and retry
+
+Jakai asked how a beginner would identify the correct row when `df -h` shows several filesystems. The team narrowed the example to `df -h ~/Downloads` and directed readers to **Avail** for the filesystem containing Downloads. The companion `du -sh ~/Downloads` example answers a different question about the folder's own usage. On the hosted retest, Jakai reported seeing the expected command and **Avail** explanation and confirmed that the GNU citation explains how the path selects the filesystem. Sathvik separately checked the hosted results. [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1) · [Plan revision](PLAN.md#peer-review) · [Jakai's retest](CHECKED-RELEASE.md#completed-teammate-review--december-8-2026) · [Sathvik's hosted checks](#sathviks-hosted-retest)
+
+### Review 4 observation
+
+Give a classmate this task and watch their first attempt without coaching: “Use the guide to find which value tells you how much space is left on the drive containing Downloads, then show where the source supports your answer.” Record what they tried and where they got stuck. Link the observation or issue, the change that addresses it, and the same reviewer's result when they retry the task. The existing record does not establish that the first attempt was uncoached. A new session, change, and retry are pending.
+
+### Demo and contributions
+
+The class demo must finish by December 10 at 2:20 p.m. Eastern. Presentation completion is pending confirmation. Each teammate submits this Improve link and a personal contribution line in their own Canvas box by December 11 at 11:59 p.m. Eastern.
+
+- **Jakai Fenner** identified the multi-filesystem ambiguity and checked the revised answer and GNU citation on the hosted guide.
+- **Sathvik Alla** checked the hosted filesystem-space, folder-usage, comparison, and out-of-scope responses.
+- **Codex** prepared the Review 4 branch and assembled this evidence record from the existing project history.
 
 ## Checked release
 
