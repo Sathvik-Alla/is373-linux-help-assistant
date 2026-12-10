@@ -8,13 +8,17 @@ Linux Help Assistant is an IS373 group project for students learning Ubuntu in a
 
 [Review 4 repository branch](https://github.com/Sathvik-Alla/is373-linux-help-assistant/tree/codex/review4-improve) · [Live demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [Setup and test results](CHECKED-RELEASE.md) · [GNU sources and permissions](PLAN.md#sources-and-permission)
 
-### Existing feedback, change, and retry
+### Earlier `df` walkthrough and teammate follow-up
 
-Jakai asked how a beginner would identify the correct row when `df -h` shows several filesystems. The team narrowed the example to `df -h ~/Downloads` and directed readers to **Avail** for the filesystem containing Downloads. The companion `du -sh ~/Downloads` example answers a different question about the folder's own usage. On the hosted retest, Jakai reported seeing the expected command and **Avail** explanation and confirmed that the GNU citation explains how the path selects the filesystem. Sathvik separately checked the hosted results. [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1) · [Plan revision](PLAN.md#peer-review) · [Jakai's retest](CHECKED-RELEASE.md#completed-teammate-review--december-8-2026) · [Sathvik's hosted checks](#sathviks-hosted-retest)
+- **December 4 feedback.** Jakai Fenner asked which row a beginner would read when `df -h` lists multiple filesystems. He proposed using the Downloads path and showing the folder-usage command alongside it. [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
+- **December 5 change.** The revised walkthrough uses `df -h ~/Downloads` to select the filesystem containing Downloads and directs readers to **Avail** for remaining space. The companion `du -sh ~/Downloads` example shows how much space the folder itself uses. [Plan revision](PLAN.md#peer-review) · [Implemented guide text](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/a74515d14625e71d074f41d232446394d1db3e5c/retrieval.mjs#L1-L16)
+- **December 8 teammate follow-up.** Jakai reported that asking how much space was left on the drive containing Downloads returned `df -h ~/Downloads` and the expected **Avail** explanation. He opened the GNU citation and confirmed that it explains how the supplied path selects its containing filesystem. Sathvik also recorded a separate hosted check. [Jakai’s reported follow-up](CHECKED-RELEASE.md#completed-teammate-review--december-8-2026) · [Sathvik’s hosted checks](#sathviks-hosted-retest)
 
-### Review 4 observation
+### Review 4 classmate observation and retry pending
 
-Give a classmate this task and watch their first attempt without coaching: “Use the guide to find which value tells you how much space is left on the drive containing Downloads, then show where the source supports your answer.” Record what they tried and where they got stuck. Link the observation or issue, the change that addresses it, and the same reviewer's result when they retry the task. The existing record does not establish that the first attempt was uncoached. A new session, change, and retry are pending.
+**Task for the uncoached attempt:** “Use the guide to find which value tells you how much space is left on the drive containing Downloads, then show where the source supports your answer.”
+
+**Missing evidence:** An observed, uncoached first attempt by a classmate, including what they tried and where they got stuck, and a retry of the same task by that classmate after a change addressing the observed difficulty. Issue #1 records a reviewer’s anticipated sticking point. Jakai’s later report documents the hosted result he saw as a teammate. The Review 4 observation, any resulting change, and the same classmate’s retry outcome are pending.
 
 ### Pre-submission verification — December 9, 2026
 
