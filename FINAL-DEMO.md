@@ -23,6 +23,12 @@ On December 9, Codex reran `node check.mjs` on the final branch baseline. The ph
 - **Sathvik** brought retrieval research into the Plan and checked the hosted space, folder-usage, comparison and out-of-scope results. Codex prepared this final record and reran the checks above. [Plan](PLAN.md) · [Review 4 evidence](README.md#improve)
 - **Pending evidence.** An uncoached classmate’s first attempt, any resulting fix, and the same classmate’s retry are still pending in the Review 4 record. The vector prototype and repeat-import evidence are local. The public guide covers two notes, so unfamiliar phrasing and tasks beyond disk-space measurement can exceed its scope. [Review 4 observation](README.md#review-4-classmate-observation-and-retry-pending)
 
+### Jakai's Downloads walkthrough evidence
+
+Jakai flagged the ambiguity in choosing a row from plain `df -h` output and proposed showing `df -h ~/Downloads` beside `du -sh ~/Downloads`. He also worked on the separate local retrieval prototype. [Walkthrough feedback](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1) · [Guide code implementing the feedback](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/a74515d14625e71d074f41d232446394d1db3e5c/retrieval.mjs#L1-L16) · [Jakai's local prototype commit](https://github.com/Sathvik-Alla/is373-linux-help-assistant/commit/41a0b27ac828273f975a179bae2511234da89a25)
+
+On December 8, Jakai asked the hosted guide, “How much space is left on the drive that contains my Downloads folder?” He expected `df -h ~/Downloads` and an explanation pointing to **Avail** for that filesystem. The guide showed both. He opened the GNU citation and confirmed that supplying a path selects the filesystem containing it. He tested the hosted static checked release with runtime pinned to `a74515d`. [Tested version](https://github.com/Sathvik-Alla/is373-linux-help-assistant/tree/a74515d14625e71d074f41d232446394d1db3e5c) · [Recorded walkthrough](https://github.com/Sathvik-Alla/is373-linux-help-assistant/commit/4afbb4475bcd56c42ef51a82f6b2450324f1bce5)
+
 ## Group Improve classmate check
 
 Give a classmate the live guide and this task: “Use the guide to find which value tells you how much space is left on the drive containing Downloads, then show where the source supports your answer.” Withhold hints about the command, column, and citation. Let the classmate choose how to use the guide.
