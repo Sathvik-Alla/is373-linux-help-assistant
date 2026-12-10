@@ -10,6 +10,8 @@ Linux Help Assistant is an IS373 group project for students learning Ubuntu in a
 
 ### Earlier `df` walkthrough and teammate follow-up
 
+[Jakai’s walkthrough evidence](FINAL-DEMO.md#jakais-downloads-walkthrough-evidence) links his contribution, the version he tested, and the expected and observed results.
+
 - **December 4 feedback.** Jakai Fenner asked which row a beginner would read when `df -h` lists multiple filesystems. He proposed using the Downloads path and showing the folder-usage command alongside it. [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
 - **December 5 change.** The revised walkthrough uses `df -h ~/Downloads` to select the filesystem containing Downloads and directs readers to **Avail** for remaining space. The companion `du -sh ~/Downloads` example shows how much space the folder itself uses. [Plan revision](PLAN.md#peer-review) · [Implemented guide text](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/a74515d14625e71d074f41d232446394d1db3e5c/retrieval.mjs#L1-L16)
 - **December 8 teammate follow-up.** Jakai reported that asking how much space was left on the drive containing Downloads returned `df -h ~/Downloads` and the expected **Avail** explanation. He opened the GNU citation and confirmed that it explains how the supplied path selects its containing filesystem. Sathvik also recorded a separate hosted check. [Jakai’s reported follow-up](CHECKED-RELEASE.md#completed-teammate-review--december-8-2026) · [Sathvik’s hosted checks](#sathviks-hosted-retest)
