@@ -16,6 +16,12 @@ Jakai asked how a beginner would identify the correct row when `df -h` shows sev
 
 Give a classmate this task and watch their first attempt without coaching: “Use the guide to find which value tells you how much space is left on the drive containing Downloads, then show where the source supports your answer.” Record what they tried and where they got stuck. Link the observation or issue, the change that addresses it, and the same reviewer's result when they retry the task. The existing record does not establish that the first attempt was uncoached. A new session, change, and retry are pending.
 
+### Pre-submission verification — December 9, 2026
+
+- **Repository.** GitHub confirmed that all nine commits from the Review 2 Build, Review 3 Checked release, and Review 4 Improve branches reached `main`. GitHub also confirmed a branch protection rule requiring pull requests on `main`. [Merged integration PR #7](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/7)
+- **Live demo.** Codex checked four prompts. Available space returned `df -h ~/Downloads` and identified **Avail**. Folder usage returned `du -sh ~/Downloads`. The comparison returned both commands and sources. “How can I free space on my Linux drive?” returned no matching source. Both GNU manuals opened and supported the command explanations. [Live demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [GNU df manual](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html) · [GNU du manual](https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html)
+- **Automated checks.** Codex reran `node check.mjs`. Phrase matching passed 10/10 cases and the measurement/reclaiming regressions passed 4/4. [Check script](check.mjs) · [Recorded baseline output](check-results.txt)
+
 ### Demo and contributions
 
 The class demo must finish by December 10 at 2:20 p.m. Eastern. Presentation completion is pending confirmation. Each teammate submits this Improve link and a personal contribution line in their own Canvas box by December 11 at 11:59 p.m. Eastern.
