@@ -2,7 +2,7 @@
 
 Linux Help Assistant is an IS373 group project for students learning Ubuntu in an introductory Linux lab. The proposed tool answers plain-language questions with a Linux command, a short explanation, and a link to the original documentation.
 
-**Current stage:** Review 4 [Improve](#improve). See [Checked release](#checked-release) for the baseline version, setup, source trace, permissions, checks and limitations.
+**Current stage:** [Final demo](FINAL-DEMO.md). See [Review 4 Improve](#improve) for peer feedback and [Checked release](#checked-release) for setup, checks and limitations.
 
 ## Improve
 
