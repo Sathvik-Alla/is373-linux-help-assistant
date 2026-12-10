@@ -36,7 +36,11 @@ const scopeChecks = [
   ["How can I free space on my Linux drive?", []],
   ["How do I free space by compressing my Downloads folder?", []],
   ["How much free space is on my Linux drive?", ["GNU-DF:v1"]],
-  ["How much storage is available on the filesystem that holds Downloads?", ["GNU-DF:v1"]]
+  ["How much storage is available on the filesystem that holds Downloads?", ["GNU-DF:v1"]],
+  ["Is my disk full?", ["GNU-DF:v1"]],
+  ["How much free space do I have on /home?", ["GNU-DF:v1"]],
+  ["How much space does /var/log use?", ["GNU-DU:v1"]],
+  ["What’s the weather forecast for DF?", []]
 ];
 
 for (const [question, expected] of scopeChecks) {
