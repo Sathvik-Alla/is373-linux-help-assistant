@@ -21,6 +21,7 @@ const used = /\bdu\b|\b(?:use|uses|using|occupies|takes up|taking up)\b|\b(?:fol
 const folder = /\b(?:folder|directory|downloads)\b/;
 const disk = /\b(?:disk|drive|filesystem|file system|linux|ubuntu|downloads|folder|directory)\b/;
 const path = /(?:^|[\s"'(])(?:~\/|\/)[\w.-]/;
+const diskSpaceQuestion = /\b(?:how much|check|show|see|measure)\s+(?:disk|drive|filesystem|file system)\s+(?:space|storage)\b|\bhow much\s+(?:space|room|storage)\s+(?:do i|do we|does .*?)\s+have\b/;
 const fullDisk = /\b(?:disk|drive|filesystem|file system)\b[^?.!]*\bfull\b/;
 const commandContext = /\b(?:command|coreutils|terminal|difference|compare)\b/;
 const unsupported = /\b(?:password|account|delete|remove|resize|partition|install|billing|quota|memory|ram)\b/;
@@ -35,7 +36,7 @@ export function retrieve(question) {
   const hasPath = path.test(text);
   const hasDiskContext = disk.test(text) || hasPath;
   const namesCommand = hasDiskContext || commandContext.test(text);
-  if ((hasDiskContext && available.test(text)) || fullDisk.test(text) ||
+  if ((hasDiskContext && (available.test(text) || diskSpaceQuestion.test(text))) || fullDisk.test(text) ||
       (namesCommand && /\bdf\b/.test(text)) || /^df(?:\s|$)/.test(text)) matches.push(notes[0]);
   if (((folder.test(text) || hasPath) && used.test(text)) ||
       (namesCommand && /\bdu\b/.test(text)) || /^du(?:\s|$)/.test(text)) matches.push(notes[1]);

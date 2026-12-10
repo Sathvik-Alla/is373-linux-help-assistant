@@ -1,4 +1,4 @@
-import { retrieve } from "./retrieval.mjs";
+import { retrieve } from "./retrieval.mjs?v=2";
 
 const form = document.querySelector("#lookup");
 const question = document.querySelector("#question");
@@ -9,8 +9,8 @@ function showResults() {
   const notes = retrieve(question.value);
   results.replaceChildren();
   status.textContent = notes.length
-    ? `${notes.length} source note${notes.length === 1 ? "" : "s"} found.`
-    : "This guide has no matching source. Try asking about available filesystem space or folder disk usage.";
+    ? notes.length === 1 ? "Showing one matching command below." : "Showing two matching commands below."
+    : "No matching command. Try “Is my disk full?” or “How big is my Downloads directory?”";
 
   for (const note of notes) {
     const article = document.createElement("article");
