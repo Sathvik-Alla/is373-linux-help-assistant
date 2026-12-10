@@ -39,3 +39,10 @@ for (const example of document.querySelectorAll("[data-example]")) {
     question.focus();
   });
 }
+
+for (const shortcut of document.querySelectorAll("[data-shortcut]")) {
+  shortcut.addEventListener("click", () => {
+    question.value = document.getElementById(shortcut.dataset.shortcut).textContent.trim();
+    form.requestSubmit();
+  });
+}

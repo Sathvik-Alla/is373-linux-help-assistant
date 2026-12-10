@@ -20,7 +20,7 @@
   .examples ul { padding-inline-start: 1.5rem; }
   .examples button { background: transparent; color: #14543b; padding: .25rem; text-align: left; text-decoration: underline; }
 </style>
-<script type="module" src="app.mjs?v=3"></script>
+<script type="module" src="app.mjs?v=4"></script>
 </head>
 <body>
 <main>
@@ -32,17 +32,19 @@
     <input id="question" name="question" maxlength="250" aria-describedby="question-help" required>
     <button type="submit">Find command</button>
   </form>
+  <button type="button" data-shortcut="available-example">Try available space</button>
+  <button type="button" data-shortcut="usage-example">Try folder usage</button>
   <p id="status" role="status"></p>
   <section id="results" aria-label="Retrieved guidance"></section>
   <section class="examples" aria-labelledby="example-heading">
     <h2 id="example-heading">Example questions</h2>
     <ul>
-      <li><button type="button" data-example>How much space is left on the drive that contains my Downloads folder?</button></li>
+      <li><button type="button" id="available-example" data-example>How much space is left on the drive that contains my Downloads folder?</button></li>
       <li><button type="button" data-example>How much free space is on my Linux drive?</button></li>
       <li><button type="button" data-example>Is my disk full?</button></li>
       <li><button type="button" data-example>How much space do I have on my Linux drive?</button></li>
       <li><button type="button" data-example>How much disk space do I have?</button></li>
-      <li><button type="button" data-example>How much space does my Downloads folder use?</button></li>
+      <li><button type="button" id="usage-example" data-example>How much space does my Downloads folder use?</button></li>
       <li><button type="button" data-example>How big is my Downloads directory?</button></li>
       <li><button type="button" data-example>What is the difference between df and du?</button></li>
     </ul>
