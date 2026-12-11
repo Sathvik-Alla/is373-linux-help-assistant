@@ -2,7 +2,37 @@
 
 Linux Help Assistant is an IS373 group project for students learning Ubuntu in an introductory Linux lab. The proposed tool answers plain-language questions with a Linux command, a short explanation, and a link to the original documentation.
 
-**Current stage:** Review 3 Checked release. See [Checked release](#checked-release) for the exact version, setup, source trace, permissions, checks and limitations. Earlier [Build](#build) evidence and the original [Plan](PLAN.md) remain below.
+**Current stage:** Review 4 [Improve](#improve). See [Checked release](#checked-release) for the baseline version, setup, source trace, permissions, checks and limitations.
+
+## Improve
+
+[Review 4 repository branch](https://github.com/Sathvik-Alla/is373-linux-help-assistant/tree/codex/review4-improve) · [Live demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [Setup and test results](CHECKED-RELEASE.md) · [GNU sources and permissions](PLAN.md#sources-and-permission)
+
+### Earlier `df` walkthrough and teammate follow-up
+
+- **December 4 feedback.** Jakai Fenner asked which row a beginner would read when `df -h` lists multiple filesystems. He proposed using the Downloads path and showing the folder-usage command alongside it. [Issue #1](https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1)
+- **December 5 change.** The revised walkthrough uses `df -h ~/Downloads` to select the filesystem containing Downloads and directs readers to **Avail** for remaining space. The companion `du -sh ~/Downloads` example shows how much space the folder itself uses. [Plan revision](PLAN.md#peer-review) · [Implemented guide text](https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/a74515d14625e71d074f41d232446394d1db3e5c/retrieval.mjs#L1-L16)
+- **December 8 teammate follow-up.** Jakai reported that asking how much space was left on the drive containing Downloads returned `df -h ~/Downloads` and the expected **Avail** explanation. He opened the GNU citation and confirmed that it explains how the supplied path selects its containing filesystem. Sathvik also recorded a separate hosted check. [Jakai’s reported follow-up](CHECKED-RELEASE.md#completed-teammate-review--december-8-2026) · [Sathvik’s hosted checks](#sathviks-hosted-retest)
+
+### Review 4 classmate observation and retry pending
+
+**Task for the uncoached attempt:** “Use the guide to find which value tells you how much space is left on the drive containing Downloads, then show where the source supports your answer.”
+
+**Missing evidence:** An observed, uncoached first attempt by a classmate, including what they tried and where they got stuck, and a retry of the same task by that classmate after a change addressing the observed difficulty. Issue #1 records a reviewer’s anticipated sticking point. Jakai’s later report documents the hosted result he saw as a teammate. The Review 4 observation, any resulting change, and the same classmate’s retry outcome are pending.
+
+### Pre-submission verification — December 9, 2026
+
+- **Repository.** GitHub confirmed that all nine commits from the Review 2 Build, Review 3 Checked release, and Review 4 Improve branches reached `main`. GitHub also confirmed a branch protection rule requiring pull requests on `main`. [Merged integration PR #7](https://github.com/Sathvik-Alla/is373-linux-help-assistant/pull/7)
+- **Live demo.** Codex checked four prompts. Available space returned `df -h ~/Downloads` and identified **Avail**. Folder usage returned `du -sh ~/Downloads`. The comparison returned both commands and sources. “How can I free space on my Linux drive?” returned no matching source. Both GNU manuals opened and supported the command explanations. [Live demo](https://sathvik-alla.github.io/is373-linux-help-assistant/) · [GNU df manual](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html) · [GNU du manual](https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html)
+- **Automated checks.** Codex reran `node check.mjs`. Phrase matching passed 10/10 cases and the measurement/reclaiming regressions passed 4/4. [Check script](check.mjs) · [Recorded baseline output](check-results.txt)
+
+### Demo and contributions
+
+The class demo must finish by December 10 at 2:20 p.m. Eastern. Presentation completion is pending confirmation. Each teammate submits this Improve link and a personal contribution line in their own Canvas box by December 11 at 11:59 p.m. Eastern.
+
+- **Jakai Fenner** identified the multi-filesystem ambiguity and checked the revised answer and GNU citation on the hosted guide.
+- **Sathvik Alla** checked the hosted filesystem-space, folder-usage, comparison, and out-of-scope responses.
+- **Codex** prepared the Review 4 branch and assembled this evidence record from the existing project history.
 
 ## Checked release
 
