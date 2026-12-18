@@ -1,5 +1,18 @@
 # Linux Help Assistant
 
+## Proposed chat upgrade
+
+Run `python -m http.server 8381 --bind 127.0.0.1` in the repository and open http://127.0.0.1:8381/. Run `node check.mjs` and `node check-chat.mjs` for the original and expanded checks.
+
+The browser checks exclusions and direct matches first. For other questions, Transformers.js 3.7.2 loads Xenova/all-MiniLM-L6-v2 (q8 WASM) and embeds 36 example questions and the query locally. The best cosine similarity must reach 0.53 and beat the next card by 0.04. These initial thresholds need more independent evaluation. Search returns authored answers with fixed read-only commands. No model generates or runs commands. Direct matches still work with AI off or a failed model download.
+
+Try “What is the name of the person logged in?” with AI on and off. Compare the result with `man whoami`. Also try “Compare df and du”, “delete files” and an unrelated question. The first semantic search requires network access for third-party runtime and model files. Browser memory holds chat and vectors until refresh. Clear chat removes the visible conversation and follow-up context.
+
+The new examples in library.mjs are original summaries with links to individual GNU Coreutils manual entries. Reviewers should verify the flags and links on Ubuntu before publication. Automated source checks encountered rate limits. Codex assisted implementation and browser checks. This branch does not represent new teammate approval or a change to the original submission.
+
+## Earlier two-command release
+
+
 Linux Help Assistant is an IS373 group project for students learning Ubuntu in an introductory Linux lab. The proposed tool answers plain-language questions with a Linux command, a short explanation, and a link to the original documentation.
 
 **Current stage:** [Final demo](FINAL-DEMO.md). See [Review 4 Improve](#improve) for peer feedback and [Checked release](#checked-release) for setup, checks and limitations.
