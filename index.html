@@ -1,59 +1,18 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linux Help Assistant</title>
-<style>
-  body { margin: 0; background: #f4f7f5; color: #172c24; font: 1rem/1.6 system-ui, sans-serif; }
-  main { width: min(42rem, calc(100% - 2rem)); margin: 3rem auto; }
-  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
-  form, article, #status:not(:empty) { background: white; border: 1px solid #bed0c6; border-radius: .8rem; padding: 1rem; margin-block: 1rem; }
-  label { display: block; font-weight: 700; }
-  input { box-sizing: border-box; display: block; width: 100%; margin: .5rem 0; padding: .65rem; border: 1px solid #597267; border-radius: .35rem; }
-  button { background: #14543b; color: white; border: 0; border-radius: .35rem; padding: .6rem .9rem; margin-block: .2rem; cursor: pointer; }
-  input, button { font: inherit; }
-  a { color: #14543b; }
-  :focus-visible { outline: 3px solid #3358bc; outline-offset: 3px; }
-  code { background: #e6efe9; padding: .25rem .45rem; overflow-wrap: anywhere; }
-  h2 { margin-top: 0; }
-  .examples ul { padding-inline-start: 1.5rem; }
-  .examples button { background: transparent; color: #14543b; padding: .25rem; text-align: left; text-decoration: underline; }
-</style>
-<script type="module" src="app.mjs?v=4"></script>
-</head>
-<body>
-<main>
-  <h1>Linux Help Assistant</h1>
-  <p>This guide covers two Ubuntu tasks: checking available filesystem space and measuring how much disk space a folder uses. The answers use Downloads as an example. Substitute the actual path for your task.</p>
-  <form id="lookup">
-    <label for="question">What do you want to check?</label>
-    <p id="question-help">Type your question or choose an example below, then press Enter.</p>
-    <input id="question" name="question" maxlength="250" aria-describedby="question-help" required>
-    <button type="submit">Find command</button>
-  </form>
-  <button type="button" data-shortcut="available-example">Try available space</button>
-  <button type="button" data-shortcut="usage-example">Try folder usage</button>
-  <p id="status" role="status"></p>
-  <section id="results" aria-label="Retrieved guidance"></section>
-  <section class="examples" aria-labelledby="example-heading">
-    <h2 id="example-heading">Example questions</h2>
-    <ul>
-      <li><button type="button" id="available-example" data-example>How much space is left on the drive that contains my Downloads folder?</button></li>
-      <li><button type="button" data-example>How much free space is on my Linux drive?</button></li>
-      <li><button type="button" data-example>Is my disk full?</button></li>
-      <li><button type="button" data-example>How much space do I have on my Linux drive?</button></li>
-      <li><button type="button" data-example>How much disk space do I have?</button></li>
-      <li><button type="button" id="usage-example" data-example>How much space does my Downloads folder use?</button></li>
-      <li><button type="button" data-example>How big is my Downloads directory?</button></li>
-      <li><button type="button" data-example>What is the difference between df and du?</button></li>
-    </ul>
-    <h3>Example outside the guide’s scope</h3>
-    <ul>
-      <li><button type="button" data-example>How can I free space on my Linux drive?</button></li>
-    </ul>
-  </section>
-  <p><a href="https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/main/FINAL-DEMO.md">Project walkthrough and checks</a></p>
-</main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux Help Assistant · Ubuntu lab</title>
+<link rel="stylesheet" href="lab.css"></head>
+<body><header><b><span>&gt;_</span> Linux Help Assistant</b><a href="https://github.com/Sathvik-Alla/is373-linux-help-assistant">GitHub ↗</a></header>
+<main><section><small>UBUNTU LAB &nbsp; / &nbsp; GNU COREUTILS</small>
+<h1>What would you like to check?</h1>
+<p>Ask in your own words. Get a read-only example, learn what to look for and check the manual. Nothing runs on your machine.</p>
+<div class="box"><div class="controls"><label><input type="checkbox" id="ai" checked> AI search</label><button id="clear">Clear chat</button></div>
+<div id="results" role="log" aria-label="Linux conversation"></div>
+<form id="lookup"><label for="question">Your Linux question</label><div class="line"><input id="question" placeholder="How do I see hidden files?" autocomplete="off" required maxlength="250"><button id="send">Ask ↑</button></div></form>
+<div id="status" role="status"></div>
+<div class="quick"><button>Try available space</button><button>Try folder usage</button><button>Compare df and du</button></div>
+</div>
+<p class="fine">Exact matches work immediately. For unfamiliar wording, AI search downloads MiniLM on first use and compares questions in your browser. Answers use fixed examples from GNU documentation. Chat history stays in this tab until cleared or reloaded. Try “source” to revisit the previous answer.</p>
+<details><summary>How do I verify an answer?</summary><p>Check the cited command and flags. Substitute an existing path for ~/Downloads. The example files assume Ubuntu. If you need to change files or settings, ask your instructor. This guide covers inspection only.</p></details><p><a href="https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/main/FINAL-DEMO.md">Original project walkthrough and checks ↗</a></p>
+</section>
+<aside><h2>Question library</h2><div id="tabs"></div><div id="examples"></div></aside>
+</main><script type="module" src="app.mjs"></script></body></html>
